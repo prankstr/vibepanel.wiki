@@ -2,23 +2,11 @@
 
 ---
 
-**Getting Started**
 - [Installation](Installation)
 - [Configuration](Configuration)
-
-**Configuration**
-- [Configuration](Configuration)
 - [Widgets](Widgets)
-
-**Theming**
-- [Theming Overview](Theming)
-- [Theme Options](Theme-Options)
+- [Theming](Theming)
 - [CSS Variables](CSS-Variables)
-
-**Installation**
-- [Arch Linux](Arch-Linux)
-- [Fedora](Fedora)
-- [Building from Source](Building-from-Source)
 
 ---
 

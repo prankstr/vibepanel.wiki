@@ -1,5 +1,3 @@
-# Widgets
-
 ## Available Widgets
 
 | Widget | Description |
@@ -56,6 +54,13 @@ disabled = true
 
 Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strftime.org](https://strftime.org).
 
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.clock` | Widget container |
+| `.clock-label` | Time label |
+
 ---
 
 ### battery
@@ -64,6 +69,16 @@ Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strfti
 |--------|------|---------|-------------|
 | `show_percentage` | bool | `true` | Show "85%" text |
 | `show_icon` | bool | `true` | Show battery icon |
+
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.battery` | Widget container |
+| `.battery-icon` | Battery icon |
+| `.battery-percentage` | Percentage label |
+| `.battery-charging` | Added when charging |
+| `.battery-low` | Added when battery ≤20% |
 
 ---
 
@@ -79,7 +94,28 @@ Label types:
 - `numbers` - Workspace names/numbers
 - `none` - Minimal dots (CSS-styled)
 
-See [Theming](Theming) for custom workspace indicator styling.
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.workspace` | Widget container |
+| `.workspace-indicator` | Individual workspace dot/button |
+| `.workspace-indicator.active` | Currently focused workspace |
+| `.workspace-indicator.occupied` | Has windows |
+| `.workspace-indicator.urgent` | Needs attention |
+| `.workspace-separator` | Separator element |
+
+Example - pill-shaped indicators:
+
+```css
+.workspace-indicator {
+  border-radius: 4px;
+  min-width: 16px;
+}
+.workspace-indicator.active {
+  min-width: 24px;
+}
+```
 
 ---
 
@@ -96,6 +132,14 @@ See [Theming](Theming) for custom workspace indicator styling.
 
 Template variables: `{title}`, `{app_id}`, `{app}`, `{content}`, `{display}`
 
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.window-title` | Widget container |
+| `.window-title-label` | Title text |
+| `.window-title-app-icon` | Application icon |
+
 ---
 
 ### system_tray
@@ -104,6 +148,13 @@ Template variables: `{title}`, `{app_id}`, `{app}`, `{content}`, `{display}`
 |--------|------|---------|-------------|
 | `max_icons` | integer | `12` | Maximum tray icons |
 | `pixmap_icon_size` | integer | `18` | Icon size in pixels |
+
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.tray` | Widget container |
+| `.tray-item` | Individual tray icon |
 
 ---
 
@@ -123,11 +174,25 @@ Toggle cards in the quick settings panel:
 | `idle_inhibitor` | bool | `true` |
 | `updates` | bool | `true` |
 
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.quick-settings` | Widget button |
+
 ---
 
 ### notifications
 
 No configuration options. VibePanel includes its own notification daemon.
+
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.notification` | Widget button |
+| `.notification-icon` | Bell icon |
+| `.has-critical` | Added when critical notification present |
 
 ---
 
@@ -142,6 +207,16 @@ Supported package managers: `pacman`/`paru` (Arch), `dnf` (Fedora).
 
 Supported terminals: `ghostty`, `foot`, `alacritty`, `kitty`, `wezterm`, `gnome-terminal`, `konsole`.
 
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.updates` | Widget container |
+| `.updates-icon` | Package icon |
+| `.updates-count` | Update count badge |
+| `.updates-error` | Added on check failure |
+| `.updates-checking` | Added while checking |
+
 ---
 
 ### cpu
@@ -150,6 +225,15 @@ Supported terminals: `ghostty`, `foot`, `alacritty`, `kitty`, `wezterm`, `gnome-
 |--------|------|---------|-------------|
 | `show_icon` | bool | `true` | Show icon |
 | `show_percentage` | bool | `true` | Show percentage |
+
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.cpu` | Widget container |
+| `.cpu-icon` | CPU icon |
+| `.cpu-label` | Percentage label |
+| `.cpu-high` | Added when usage ≥80% |
 
 ---
 
@@ -161,3 +245,12 @@ Supported terminals: `ghostty`, `foot`, `alacritty`, `kitty`, `wezterm`, `gnome-
 | `format` | string | `"percentage"` | `"percentage"`, `"absolute"`, or `"both"` |
 
 Format examples: `percentage` → `76%`, `absolute` → `8.2G`, `both` → `8.2/16G`
+
+#### Styling
+
+| Class | Description |
+|-------|-------------|
+| `.memory` | Widget container |
+| `.memory-icon` | Memory icon |
+| `.memory-label` | Usage label |
+| `.memory-high` | Added when usage ≥80% |

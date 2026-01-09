@@ -1,5 +1,3 @@
-# Configuration
-
 VibePanel works out of the box with sensible defaults. You only need a config file if you want to change something.
 
 ## Config File
@@ -97,7 +95,21 @@ See [Widgets](Widgets) for all available widgets and per-widget options.
 | `bar_opacity` | float | `0.0` | Bar background opacity (0.0-1.0) |
 | `widget_opacity` | float | `1.0` | Widget background opacity (0.0-1.0) |
 
-See [Theme Options](Theme-Options) for full theming reference.
+**State colors** (`[theme.states]`):
+
+| Option | Type | Default |
+|--------|------|---------|
+| `success` | string | `"#4a7a4a"` |
+| `warning` | string | `"#e5c07b"` |
+| `urgent` | string | `"#ff6b6b"` |
+
+**Typography** (`[theme.typography]`):
+
+| Option | Type | Default |
+|--------|------|---------|
+| `font_family` | string | `"monospace"` |
+
+See [Theming](Theming) for full theming reference.
 
 ## Other Config Sections
 
