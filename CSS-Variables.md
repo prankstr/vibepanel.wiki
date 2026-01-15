@@ -6,8 +6,8 @@ All CSS variables are set on `:root` and can be overridden in your `style.css`.
 
 | Variable | Description |
 |----------|-------------|
-| `--color-background-bar` | Bar background. Config: `[theme] bar_background_color` |
-| `--color-background-widget` | Widget/popover background. Config: `[theme] widget_background_color` |
+| `--color-background-bar` | Bar background. Config: `[bar] background_color` |
+| `--color-background-widget` | Widget/popover background. Config: `[widgets] background_color` |
 
 ### Foreground
 
@@ -70,7 +70,7 @@ All sizes scale proportionally from `bar.size` in your config.
 | `--widget-height` | Widget height |
 | `--widget-padding-x` | Widget horizontal padding |
 | `--widget-padding-y` | Widget vertical padding |
-| `--widget-opacity` | Widget background opacity. Config: `[theme] widget_opacity` |
+| `--widget-opacity` | Widget background opacity. Config: `[widgets] background_opacity` |
 
 ### Spacing
 

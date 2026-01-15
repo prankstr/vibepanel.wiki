@@ -12,6 +12,7 @@
 | `notifications` | Notification center with Do Not Disturb |
 | `quick_settings` | Quick settings panel |
 | `updates` | System updates indicator |
+| `spacer` | Layout spacer (flexible or fixed width) |
 
 ## Placement
 
@@ -32,16 +33,23 @@ right = [
 ]
 ```
 
+When using groups with custom colors, the first widget's `background_color` in the group applies to the entire shared background.
+
 ## Per-Widget Options
 
 Configure widgets with `[widgets.<name>]` sections.
 
-To hide a widget, either omit it from your placement arrays above, or use `disabled = true` to keep the default placement while hiding specific widgets:
+To hide a widget, either omit it from your placement arrays above, or use `disabled = true` to keep the default placement while hiding specific widgets. You can also set a custom `background_color` per widget:
 
 ```toml
 [widgets.battery]
 disabled = true
+
+[widgets.clock]
+background_color = "#f5c2e7"
 ```
+
+The `background_color` option accepts hex colors (`#rrggbb` or `#rgb`). If not specified, widgets use the theme's default background. The color respects the `background_opacity` setting and inherits to popovers.
 
 ---
 
@@ -51,6 +59,7 @@ disabled = true
 |--------|------|---------|-------------|
 | `format` | string | `"%a %d %H:%M"` | strftime format |
 | `show_week_numbers` | bool | `false` | Show week numbers in calendar |
+| `background_color` | string | | Custom background color (hex) |
 
 Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strftime.org](https://strftime.org).
 
@@ -69,6 +78,7 @@ Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strfti
 |--------|------|---------|-------------|
 | `show_percentage` | bool | `true` | Show "85%" text |
 | `show_icon` | bool | `true` | Show battery icon |
+| `background_color` | string | | Custom background color (hex) |
 
 #### Styling
 
@@ -88,8 +98,10 @@ Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strfti
 |--------|------|---------|-------------|
 | `label_type` | string | `"none"` | `"icons"`, `"numbers"`, or `"none"` |
 | `separator` | string | `""` | Separator between indicators |
+| `background_color` | string | | Custom background color (hex) |
 
 Label types:
+
 - `icons` - Symbols: `●` (active), `○` (occupied), `◆` (urgent)
 - `numbers` - Workspace names/numbers
 - `none` - Minimal dots (CSS-styled)
@@ -129,6 +141,7 @@ Example - pill-shaped indicators:
 | `max_chars` | integer | `0` | Max characters (0 = unlimited) |
 | `show_icon` | bool | `true` | Show app icon |
 | `uppercase` | bool | `false` | Uppercase the title |
+| `background_color` | string | | Custom background color (hex) |
 
 Template variables: `{title}`, `{app_id}`, `{app}`, `{content}`, `{display}`
 
@@ -148,6 +161,7 @@ Template variables: `{title}`, `{app_id}`, `{app}`, `{content}`, `{display}`
 |--------|------|---------|-------------|
 | `max_icons` | integer | `12` | Maximum tray icons |
 | `pixmap_icon_size` | integer | `18` | Icon size in pixels |
+| `background_color` | string | | Custom background color (hex) |
 
 #### Styling
 
@@ -162,17 +176,18 @@ Template variables: `{title}`, `{app_id}`, `{app}`, `{content}`, `{display}`
 
 Toggle cards in the quick settings panel:
 
-| Option | Type | Default |
-|--------|------|---------|
-| `wifi` | bool | `true` |
-| `bluetooth` | bool | `true` |
-| `vpn` | bool | `true` |
-| `audio` | bool | `true` |
-| `mic` | bool | `true` |
-| `brightness` | bool | `true` |
-| `power` | bool | `true` |
-| `idle_inhibitor` | bool | `true` |
-| `updates` | bool | `true` |
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `wifi` | bool | `true` | |
+| `bluetooth` | bool | `true` | |
+| `vpn` | bool | `true` | |
+| `audio` | bool | `true` | |
+| `mic` | bool | `true` | |
+| `brightness` | bool | `true` | |
+| `power` | bool | `true` | |
+| `idle_inhibitor` | bool | `true` | |
+| `updates` | bool | `true` | |
+| `background_color` | string | | Custom background color (hex) |
 
 #### Styling
 
@@ -184,7 +199,11 @@ Toggle cards in the quick settings panel:
 
 ### notifications
 
-No configuration options. VibePanel includes its own notification daemon.
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `background_color` | string | | Custom background color (hex) |
+
+VibePanel includes its own notification daemon.
 
 #### Styling
 
@@ -202,6 +221,7 @@ No configuration options. VibePanel includes its own notification daemon.
 |--------|------|---------|-------------|
 | `check_interval` | integer | `3600` | Check interval in seconds |
 | `terminal` | string | `""` | Terminal for upgrade command (auto-detected) |
+| `background_color` | string | | Custom background color (hex) |
 
 Supported package managers: `pacman`/`paru` (Arch), `dnf` (Fedora).
 
@@ -225,6 +245,7 @@ Supported terminals: `ghostty`, `foot`, `alacritty`, `kitty`, `wezterm`, `gnome-
 |--------|------|---------|-------------|
 | `show_icon` | bool | `true` | Show icon |
 | `show_percentage` | bool | `true` | Show percentage |
+| `background_color` | string | | Custom background color (hex) |
 
 #### Styling
 
@@ -243,6 +264,7 @@ Supported terminals: `ghostty`, `foot`, `alacritty`, `kitty`, `wezterm`, `gnome-
 |--------|------|---------|-------------|
 | `show_icon` | bool | `true` | Show icon |
 | `format` | string | `"percentage"` | `"percentage"`, `"absolute"`, or `"both"` |
+| `background_color` | string | | Custom background color (hex) |
 
 Format examples: `percentage` → `76%`, `absolute` → `8.2G`, `both` → `8.2/16G`
 
@@ -254,3 +276,48 @@ Format examples: `percentage` → `76%`, `absolute` → `8.2G`, `both` → `8.2/
 | `.memory-icon` | Memory icon |
 | `.memory-label` | Usage label |
 | `.memory-high` | Added when usage ≥80% |
+
+---
+
+### spacer
+
+A layout primitive for controlling widget positioning. Spacers either expand to fill available space (only with notch or a center section) or have a fixed width.
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `width` | integer | | Fixed width in pixels (omit for flexible) |
+
+**Inline syntax:**
+
+```toml
+[widgets]
+left = ["workspace", "spacer", "clock"]      # flexible - expands to fill
+left = ["workspace", "spacer:50", "clock"]   # fixed 50px width
+```
+
+**Use cases:**
+
+Push widgets to the edge of a section:
+
+```toml
+left = ["workspace", "spacer", "clock"]  # clock pushed to right edge of left section
+```
+
+Position widgets near the notch:
+
+```toml
+[bar]
+notch_enabled = true
+
+[widgets]
+left = ["workspace", "spacer", "window_title"]
+right = ["clock", "spacer", "battery"]
+```
+
+Fixed spacing between widgets:
+
+```toml
+left = ["workspace", "spacer:20", "clock"]  # 20px gap
+```
+
+Note: The spacer widget does not support the `background_color` option.
