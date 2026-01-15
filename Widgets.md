@@ -2,13 +2,13 @@
 
 | Widget | Description |
 |--------|-------------|
-| `workspace` | Workspace indicators (click to switch) |
+| `workspaces` | Workspace indicators (click to switch) |
 | `window_title` | Active window title with icon |
 | `clock` | Date and time with calendar popover |
 | `battery` | Battery status with power profile popover |
 | `cpu` | CPU usage |
 | `memory` | Memory usage |
-| `system_tray` | System tray icons |
+| `tray` | System tray icons |
 | `notifications` | Notification center with Do Not Disturb |
 | `quick_settings` | Quick settings panel |
 | `updates` | System updates indicator |
@@ -18,16 +18,16 @@
 
 ```toml
 [widgets]
-left = ["workspace", "window_title"]
+left = ["workspaces", "window_title"]
 center = []
-right = ["system_tray", "quick_settings", "battery", "clock", "notifications"]
+right = ["tray", "quick_settings", "battery", "clock", "notifications"]
 ```
 
 Group widgets to share a background:
 
 ```toml
 right = [
-  "system_tray",
+  "tray",
   { group = ["cpu", "memory"] },
   "notifications",
 ]
@@ -92,7 +92,7 @@ Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strfti
 
 ---
 
-### workspace
+### workspaces
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
@@ -110,21 +110,21 @@ Label types:
 
 | Class | Description |
 |-------|-------------|
-| `.workspace` | Widget container |
-| `.workspace-indicator` | Individual workspace dot/button |
-| `.workspace-indicator.active` | Currently focused workspace |
-| `.workspace-indicator.occupied` | Has windows |
-| `.workspace-indicator.urgent` | Needs attention |
-| `.workspace-separator` | Separator element |
+| `.workspaces` | Widget container |
+| `.workspaces-indicator` | Individual workspace dot/button |
+| `.workspaces-indicator.active` | Currently focused workspace |
+| `.workspaces-indicator.occupied` | Has windows |
+| `.workspaces-indicator.urgent` | Needs attention |
+| `.workspaces-separator` | Separator element |
 
 Example - pill-shaped indicators:
 
 ```css
-.workspace-indicator {
+.workspaces-indicator {
   border-radius: 4px;
   min-width: 16px;
 }
-.workspace-indicator.active {
+.workspaces-indicator.active {
   min-width: 24px;
 }
 ```
@@ -155,7 +155,7 @@ Template variables: `{title}`, `{app_id}`, `{app}`, `{content}`, `{display}`
 
 ---
 
-### system_tray
+### tray
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
@@ -195,6 +195,24 @@ Toggle cards in the quick settings panel:
 |-------|-------------|
 | `.quick-settings` | Widget button |
 
+**Popover toggle cards:**
+
+| Class | Description |
+|-------|-------------|
+| `.qs-wifi` | Wi-Fi toggle card |
+| `.qs-bluetooth` | Bluetooth toggle card |
+| `.qs-vpn` | VPN toggle card |
+| `.qs-updates` | Updates toggle card |
+| `.qs-idle-inhibitor` | Idle inhibitor toggle card |
+
+**Popover slider rows:**
+
+| Class | Description |
+|-------|-------------|
+| `.qs-audio-output` | Audio output slider row |
+| `.qs-audio-mic` | Microphone input slider row |
+| `.qs-brightness` | Brightness slider row |
+
 ---
 
 ### notifications
@@ -209,8 +227,8 @@ VibePanel includes its own notification daemon.
 
 | Class | Description |
 |-------|-------------|
-| `.notification` | Widget button |
-| `.notification-icon` | Bell icon |
+| `.notifications` | Widget button |
+| `.notifications-icon` | Bell icon |
 | `.has-critical` | Added when critical notification present |
 
 ---

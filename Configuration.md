@@ -51,14 +51,14 @@ notch_enabled = true
 notch_width = 195
 
 [widgets]
-left = ["workspace", "spacer", "window_title"]
+left = ["workspaces", "spacer", "window_title"]
 ```
 
 ## `[widgets]`
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `left` | array | `["workspace", "window_title"]` | Widgets on the left |
+| `left` | array | `["workspaces", "window_title"]` | Widgets on the left |
 | `center` | array | `[]` | Widgets in the center |
 | `right` | array | `[...]` | Widgets on the right |
 | `border_radius` | integer | `40` | Widget corner roundness (% of widget height) |
@@ -69,7 +69,7 @@ Widgets can be grouped to share a background:
 
 ```toml
 right = [
-  "system_tray",
+  "tray",
   { group = ["cpu", "memory"] },
   "notifications",
 ]
@@ -127,16 +127,16 @@ On-screen display for volume, brightness, and other system changes.
 | `position` | string | `"bottom"` | `"bottom"`, `"left"`, or `"right"` |
 | `timeout_ms` | integer | `1500` | How long OSD stays visible (milliseconds) |
 
-## Other Config Sections
+## `[advanced]`
 
-| Section | Description |
-|---------|-------------|
-| `[workspace]` | `backend = "auto"`, `"hyprland"`, `"niri"`, or `"mango"` |
-| `[advanced]` | `pango_font_rendering` (see below) |
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `compositor` | string | `"auto"` | `"auto"`, `"hyprland"`, `"niri"`, or `"mango"` |
+| `pango_font_rendering` | bool | `false` | Use Pango instead of CSS for font rendering |
 
 **Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, and falls back to `mango` (MangoWC/DWL).
 
-**Pango font rendering:** Enable `pango_font_rendering = true` if you see clipped glyphs or font sizing issues in layer-shell surfaces. This uses Pango instead of CSS for font rendering.
+**Pango font rendering:** Enable `pango_font_rendering = true` if you see clipped glyphs or font sizing issues in layer-shell surfaces.
 
 ## CLI Commands
 
@@ -154,7 +154,7 @@ size = 32
 background_opacity = 0.0
 
 [widgets]
-left = ["workspace", "window_title"]
+left = ["workspaces", "window_title"]
 right = ["quick_settings", "battery", "clock", "notifications"]
 background_opacity = 1.0
 
