@@ -14,14 +14,31 @@ Optional: `power-profiles-daemon` for power profile switching in the battery pop
 
 ## Install
 
-### Binary (Recommended)
+### Arch Linux (AUR)
+
+```sh
+yay -S vibepanel-bin
+```
+
+### Fedora (COPR)
+
+```sh
+sudo dnf copr enable prankstr/vibepanel
+sudo dnf install vibepanel
+```
+
+### Other
+
+Install [runtime dependencies](#runtime-dependencies) for your distro first.
+
+#### Binary
 
 ```sh
 curl -LO https://github.com/prankstr/vibepanel/releases/latest/download/vibepanel-x86_64-unknown-linux-gnu
 install -Dm755 vibepanel-x86_64-unknown-linux-gnu ~/.local/bin/vibepanel
 ```
 
-### From Source
+#### From Source
 
 **Build dependencies:**
 
@@ -42,34 +59,22 @@ install -Dm755 target/release/vibepanel ~/.local/bin/vibepanel
 
 Requires Rust 1.70+ and GTK4 4.0+.
 
-## First Run
-
-```sh
-vibepanel &
-```
-
-VibePanel works out of the box. To customize:
-
-```sh
-mkdir -p ~/.config/vibepanel
-vibepanel --print-example-config > ~/.config/vibepanel/config.toml
-```
-
-See [Configuration](Configuration) for options.
-
 ## Auto-start
 
 **Hyprland** (`~/.config/hypr/hyprland.conf`):
+
 ```
 exec-once = vibepanel
 ```
 
 **Niri** (`~/.config/niri/config.kdl`):
+
 ```
 spawn-at-startup "vibepanel"
 ```
 
 **MangoWC** (`~/.config/mango/config.conf`):
+
 ```
 exec-once = vibepanel
 ```
