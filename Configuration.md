@@ -35,7 +35,7 @@ Changes are reload instantly, just save and see your changes immediately.
 | `popover_offset` | integer | `1` | Gap between widgets and popovers |
 | `outputs` | array | `[]` | Limit bar to specific outputs (empty = all) |
 | `notch_enabled` | bool | `false` | Enable notch mode for displays with camera notch |
-| `notch_width` | integer | `195` | Notch width in pixels (0 = auto-detect) |
+| `notch_width` | integer | `200` | Notch width in pixels |
 | `background_color` | string | | Override bar background (CSS color) |
 | `background_opacity` | float | `0.0` | Bar background opacity (0.0-1.0) |
 
