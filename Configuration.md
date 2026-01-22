@@ -34,8 +34,6 @@ Changes are reload instantly, just save and see your changes immediately.
 | `border_radius` | integer | `30` | Corner roundness (% of bar height) |
 | `popover_offset` | integer | `1` | Gap between widgets and popovers |
 | `outputs` | array | `[]` | Limit bar to specific outputs (empty = all) |
-| `notch_enabled` | bool | `false` | Enable notch mode for displays with camera notch |
-| `notch_width` | integer | `200` | Notch width in pixels |
 | `background_color` | string | | Override bar background (CSS color) |
 | `background_opacity` | float | `0.0` | Bar background opacity (0.0-1.0) |
 
@@ -43,23 +41,12 @@ Changes are reload instantly, just save and see your changes immediately.
 
 **Multi-monitor:** By default, VibePanel displays on all monitors and handles hot-plug automatically. Use `outputs` to limit to specific monitors. To find output names: `hyprctl monitors` (Hyprland), `niri msg outputs` (Niri), or `wlr-randr`.
 
-**Notch mode:** When `notch_enabled = true`, the `center` section is disabled. Use the `spacer` widget in `left` and `right` sections to push widgets toward the notch:
-
-```toml
-[bar]
-notch_enabled = true
-notch_width = 195
-
-[widgets]
-left = ["workspaces", "spacer", "window_title"]
-```
-
 ## `[widgets]`
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `left` | array | `["workspaces", "window_title"]` | Widgets on the left |
-| `center` | array | `[]` | Widgets in the center |
+| `center` | array | `["media"]` | Widgets in the center |
 | `right` | array | `[...]` | Widgets on the right |
 | `border_radius` | integer | `40` | Widget corner roundness (% of widget height) |
 | `background_color` | string | | Override widget background (CSS color) |
@@ -146,6 +133,16 @@ On-screen display for volume, brightness, and other system changes.
 | `vibepanel --print-config` | Print effective config (your settings merged with defaults) |
 | `vibepanel --check-config` | Validate config and exit |
 
+### Media Control
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel media play-pause` | Toggle media playback |
+| `vibepanel media next` | Skip to next track |
+| `vibepanel media previous` | Go to previous track |
+| `vibepanel media stop` | Stop playback |
+| `vibepanel media status` | Show current playback status |
+
 ## Minimal Example
 
 ```toml
@@ -155,6 +152,7 @@ background_opacity = 0.0
 
 [widgets]
 left = ["workspaces", "window_title"]
+center = ["media"]
 right = ["quick_settings", "battery", "clock", "notifications"]
 background_opacity = 1.0
 

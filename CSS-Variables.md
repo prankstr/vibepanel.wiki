@@ -116,7 +116,7 @@ All sizes scale proportionally from `bar.size` in your config.
 
 ## Structural Classes
 
-General classes for bar structure. Widget-specific classes are documented in [Widgets](Widgets).
+General classes for bar structure. Widget-specific classes are documented on each widget's page (see [Widgets](Widgets)).
 
 ### Bar
 
@@ -126,9 +126,6 @@ General classes for bar structure. Widget-specific classes are documented in [Wi
 | `.bar-section--left` | Left section |
 | `.bar-section--center` | Center section |
 | `.bar-section--right` | Right section |
-| `.bar-section--center-left` | Center-left (notch mode) |
-| `.bar-section--center-right` | Center-right (notch mode) |
-| `.notch-spacer` | Notch spacer element |
 
 ### Widgets
 
@@ -171,25 +168,3 @@ General classes for bar structure. Widget-specific classes are documented in [Wi
 |-------|-------------|
 | `.vp-surface-popover` | Popover surface |
 | `.widget-menu` | Widget menu popover |
-
-### Quick Settings
-
-Toggle cards and slider rows in the quick settings popover have per-element classes for granular styling.
-
-**Toggle cards:**
-
-| Class | Description |
-|-------|-------------|
-| `.qs-wifi` | Wi-Fi toggle card |
-| `.qs-bluetooth` | Bluetooth toggle card |
-| `.qs-vpn` | VPN toggle card |
-| `.qs-updates` | Updates toggle card |
-| `.qs-idle-inhibitor` | Idle inhibitor toggle card |
-
-**Slider rows:**
-
-| Class | Description |
-|-------|-------------|
-| `.qs-audio-output` | Audio output slider row |
-| `.qs-audio-mic` | Microphone input slider row |
-| `.qs-brightness` | Brightness slider row |
