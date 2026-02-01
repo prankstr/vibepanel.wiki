@@ -12,8 +12,39 @@ VibePanel includes its own notification daemon.
 
 ## Styling
 
+### Bar Widget
+
 | Class | Description |
 |-------|-------------|
 | `.notifications` | Widget button |
 | `.notifications-icon` | Bell icon |
 | `.has-critical` | Added when critical notification present |
+
+### Popover
+
+| Class | Description |
+|-------|-------------|
+| `.notification-popover` | Popover container |
+| `.notification-header` | Header row |
+| `.notification-clear-btn` | Clear all button |
+| `.notification-row` | Individual notification row |
+| `.notification-row-icon` | Notification app icon |
+| `.notification-app-name` | App name label |
+| `.notification-summary` | Notification title |
+| `.notification-body` | Notification body text |
+| `.notification-dismiss-btn` | Dismiss button |
+| `.notification-critical` | Added for critical notifications |
+| `.notification-low` | Added for low priority notifications |
+
+### Toasts
+
+| Class | Description |
+|-------|-------------|
+| `.notification-toast` | Toast container |
+| `.notification-toast-icon` | Toast app icon |
+| `.notification-toast-app` | Toast app name |
+| `.notification-toast-summary` | Toast title |
+| `.notification-toast-body` | Toast body text |
+| `.notification-toast-dismiss` | Toast dismiss button |
+| `.notification-toast-critical` | Added for critical toasts |
+| `.notification-toast-low` | Added for low priority toasts |

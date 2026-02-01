@@ -7,7 +7,15 @@ All CSS variables are set on `:root` and can be overridden in your `style.css`.
 | Variable | Description |
 |----------|-------------|
 | `--color-background-bar` | Bar background. Config: `[bar] background_color` |
-| `--color-background-widget` | Widget/popover background. Config: `[widgets] background_color` |
+
+### Widget Styling
+
+Per-widget background overrides. These combine via `color-mix()` for opacity support.
+
+| Variable | Description |
+|----------|-------------|
+| `--widget-background-color` | Base widget background color (before opacity) |
+| `--widget-background-opacity` | Widget background opacity as percentage (e.g., `80%`) |
 
 ### Foreground
 
@@ -15,7 +23,7 @@ All CSS variables are set on `:root` and can be overridden in your `style.css`.
 |----------|-------------|
 | `--color-foreground-primary` | Primary text and icons |
 | `--color-foreground-muted` | Secondary text (70% opacity) |
-| `--color-foreground-subtle` | Tertiary text (40% opacity) |
+| `--color-foreground-faint` | Tertiary text (40% opacity) |
 | `--color-foreground-disabled` | Disabled controls |
 
 ### Accent
@@ -50,10 +58,12 @@ All CSS variables are set on `:root` and can be overridden in your `style.css`.
 
 ### Shadows
 
+Shadows are applied to popovers and menus by default.
+
 | Variable | Description |
 |----------|-------------|
-| `--shadow-soft` | Soft drop shadow (menus, popovers) |
-| `--shadow-strong` | Stronger shadow (elevated surfaces) |
+| `--shadow-soft` | Soft drop shadow applied to menus and popovers |
+| `--shadow-strong` | Stronger shadow for elevated surfaces |
 
 ---
 
@@ -66,7 +76,8 @@ All sizes scale proportionally from `bar.size` in your config.
 | Variable | Description |
 |----------|-------------|
 | `--bar-height` | Bar height |
-| `--bar-padding` | Padding around bar |
+| `--bar-padding-y` | Vertical padding above widgets |
+| `--bar-padding-y-bottom` | Vertical padding below widgets (0 in islands mode) |
 | `--widget-height` | Widget height |
 | `--widget-padding-x` | Widget horizontal padding |
 | `--widget-padding-y` | Widget vertical padding |
@@ -88,6 +99,18 @@ All sizes scale proportionally from `bar.size` in your config.
 | `--radius-widget` | Widget corner radius |
 | `--radius-surface` | Popover/menu corner radius |
 | `--radius-pill` | Small pill shapes |
+| `--radius-factor` | Scaling factor for fixed-size elements (0.0 at 0%, 1.0 at 50%+) |
+
+### Sliders
+
+| Variable | Description |
+|----------|-------------|
+| `--slider-height` | Standard slider trough height |
+| `--slider-height-thick` | Thick slider trough height (OSD) |
+| `--slider-knob-size` | Slider knob diameter |
+| `--slider-radius` | Slider trough corner radius |
+| `--slider-radius-thick` | Thick slider trough corner radius |
+| `--slider-knob-radius` | Slider knob corner radius |
 
 ---
 
@@ -134,6 +157,18 @@ General classes for bar structure. Widget-specific classes are documented on eac
 | `.widget` | Widget container |
 | `.content` | Widget inner content box |
 | `.widget-group` | Grouped widgets container |
+
+### Hover States
+
+Clickable widgets show a hover background:
+
+| Class | Description |
+|-------|-------------|
+| `.widget.clickable:hover` | Hover state for standalone widgets |
+| `.widget-item.clickable:hover` | Hover state for items within widget groups |
+| `.workspace-indicator.clickable:hover` | Hover state for workspace indicators |
+
+To customize the hover color, override `--color-card-overlay-hover`.
 
 ### Buttons
 

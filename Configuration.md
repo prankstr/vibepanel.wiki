@@ -29,8 +29,9 @@ Changes are reload instantly, just save and see your changes immediately.
 |--------|------|---------|-------------|
 | `size` | integer | `32` | Bar height in pixels (all sizes scale from this) |
 | `spacing` | integer | `8` | Space between widgets (pixels) |
-| `screen_margin` | integer | `4` | Distance from screen edge (pixels) |
+| `screen_margin` | integer | `0` | Distance from screen edge (pixels) |
 | `inset` | integer | `8` | Distance from bar edge to first/last widget |
+| `padding` | integer | `4` | Vertical padding inside the bar (pixels) |
 | `border_radius` | integer | `30` | Corner roundness (% of bar height) |
 | `popover_offset` | integer | `1` | Gap between widgets and popovers |
 | `outputs` | array | `[]` | Limit bar to specific outputs (empty = all) |
@@ -70,7 +71,7 @@ See [Widgets](Widgets) for all available widgets, per-widget options, and more s
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `mode` | string | `"dark"` | Theme mode (see below) |
+| `mode` | string | `"auto"` | Theme mode (see below) |
 | `accent` | string | `"#adabe0"` | `"gtk"`, `"none"`, or hex color |
 
 **Theme modes:**

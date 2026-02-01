@@ -14,7 +14,15 @@ Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strfti
 
 ## Styling
 
+### Bar Widget
+
 | Class | Description |
 |-------|-------------|
 | `.clock` | Widget container |
 | `.clock-label` | Time label |
+
+### Popover
+
+| Class | Description |
+|-------|-------------|
+| `.clock-popover` | Calendar popover container |
