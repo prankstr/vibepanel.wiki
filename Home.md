@@ -1,5 +1,3 @@
-> **Under Construction:** This wiki is a work in progress. Some pages may be incomplete or missing.
-
 Welcome! This wiki contains detailed documentation for configuring and theming VibePanel.
 
 ## Getting Started

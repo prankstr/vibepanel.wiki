@@ -112,7 +112,7 @@ On-screen display for volume, brightness, and other system changes.
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `enabled` | bool | `true` | Enable/disable OSD |
-| `position` | string | `"bottom"` | `"bottom"`, `"left"`, or `"right"` |
+| `position` | string | `"bottom"` | `"bottom"`, `"top"`, `"left"`, or `"right"` |
 | `timeout_ms` | integer | `1500` | How long OSD stays visible (milliseconds) |
 
 ## `[advanced]`
@@ -122,7 +122,7 @@ On-screen display for volume, brightness, and other system changes.
 | `compositor` | string | `"auto"` | `"auto"`, `"hyprland"`, `"niri"`, or `"mango"` |
 | `pango_font_rendering` | bool | `false` | Use Pango instead of CSS for font rendering |
 
-**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, and falls back to `mango` (MangoWC/DWL).
+**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, and falls back to `mango` (MangoWC/DWL). The `"mango"` backend covers both MangoWC and DWL compositors.
 
 **Pango font rendering:** Enable `pango_font_rendering = true` if you see clipped glyphs or font sizing issues in layer-shell surfaces.
 

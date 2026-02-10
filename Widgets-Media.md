@@ -89,6 +89,7 @@ Control media playback from the command line:
 | Class | Description |
 |-------|-------------|
 | `.media-popover` | Popover container |
+| `.media-popover-header` | Header row (pop-out and player selector buttons) |
 | `.media-content` | Content area |
 | `.media-art` | Large album art |
 | `.media-art-placeholder` | Placeholder when no art |

@@ -12,6 +12,8 @@ It can run on other compositors as well but the Workspace and Window title widge
 
 Optional: `power-profiles-daemon` for power profile switching in the battery popover.
 
+Optional: `iwd` as an alternative to NetworkManager for Wi-Fi management (auto-detected at startup; NetworkManager preferred when both are present).
+
 ## Install
 
 ### Arch Linux (AUR)
@@ -57,7 +59,7 @@ cargo build --release
 install -Dm755 target/release/vibepanel ~/.local/bin/vibepanel
 ```
 
-Requires Rust 1.70+ and GTK4 4.0+.
+Requires Rust 1.85+ and GTK4 4.12+.
 
 ## Auto-start
 

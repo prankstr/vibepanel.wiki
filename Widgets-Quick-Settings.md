@@ -18,15 +18,18 @@ Toggle cards in the quick settings panel:
 | `idle_inhibitor` | bool | `true` | |
 | `updates` | bool | `true` | |
 | `vpn_close_on_connect` | bool | `true` | Close panel when VPN connects |
+| `audio_scroll_percentage` | integer | `5` | Volume change per scroll tick (% points, 1-25) |
 | `background_color` | string | | Custom background color (hex) |
 
 ## Features
 
-**Network card**: Shows Wi-Fi networks and wired ethernet connections. Supports connecting to new networks with password entry.
+**Network card**: Shows Wi-Fi networks and wired ethernet connections. Supports both NetworkManager and iwd backends (auto-detected at startup, NetworkManager preferred). Supports connecting to new networks with password entry.
+
+**Volume scroll**: Adjust volume by scrolling the mouse wheel while hovering the audio icon in the quick settings widget.
 
 **Bluetooth**: Supports device pairing with PIN/passkey authentication dialogs when required.
 
-**VPN**: Supports password-protected VPN connections. When connecting to a VPN that requires authentication, the system secret agent will prompt for credentials.
+**VPN**: Supports password-protected VPN connections. When connecting to a VPN that requires authentication, the system secret agent will prompt for credentials. The VPN card requires NetworkManager and is automatically hidden when using iwd.
 
 ## Styling
 

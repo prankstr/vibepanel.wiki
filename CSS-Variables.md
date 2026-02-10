@@ -197,6 +197,12 @@ To customize the hover color, override `--color-card-overlay-hover`.
 | `.vp-accent` | Accent color |
 | `.vp-error` | Error/urgent color |
 
+### State
+
+| Class | Description |
+|-------|-------------|
+| `.service-unavailable` | Unavailable/disabled service state (uses `--color-foreground-disabled`) |
+
 ### Surfaces
 
 | Class | Description |
