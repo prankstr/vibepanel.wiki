@@ -14,6 +14,8 @@ Optional: `power-profiles-daemon` for power profile switching in the battery pop
 
 Optional: `iwd` as an alternative to NetworkManager for Wi-Fi management (auto-detected at startup; NetworkManager preferred when both are present).
 
+Optional: `modemmanager` for cellular/mobile network support in the network card.
+
 ## Install
 
 ### Arch Linux (AUR)

@@ -8,6 +8,7 @@ Workspace indicators with click-to-switch support.
 |--------|------|---------|-------------|
 | `label_type` | string | `"none"` | `"icons"`, `"numbers"`, or `"none"` |
 | `separator` | string | `""` | Separator between indicators |
+| `animate` | bool | `true` | Enable smooth indicator animations |
 | `background_color` | string | | Custom background color (hex) |
 
 Label types:
@@ -21,20 +22,23 @@ Label types:
 | Class | Description |
 |-------|-------------|
 | `.workspaces` | Widget container |
-| `.workspaces-indicator` | Individual workspace dot/button |
-| `.workspaces-indicator.active` | Currently focused workspace |
-| `.workspaces-indicator.occupied` | Has windows |
-| `.workspaces-indicator.urgent` | Needs attention |
-| `.workspaces-separator` | Separator element |
+| `.workspace-indicator` | Individual workspace dot/button |
+| `.workspace-indicator.active` | Currently focused workspace |
+| `.workspace-indicator.occupied` | Has windows |
+| `.workspace-indicator.urgent` | Needs attention |
+| `.workspace-separator` | Separator element |
+| `.workspace-indicator-minimal` | Minimal mode indicator (`label_type = "none"`) |
+| `.workspace-indicator-collapsed` | Indicator animating out during removal |
+| `.workspace-no-animate` | Applied when `animate = false` |
 
 Example - pill-shaped indicators:
 
 ```css
-.workspaces-indicator {
+.workspace-indicator {
   border-radius: 4px;
   min-width: 16px;
 }
-.workspaces-indicator.active {
+.workspace-indicator.active {
   min-width: 24px;
 }
 ```

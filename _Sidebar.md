@@ -4,6 +4,7 @@
 
 - [Installation](Installation)
 - [Configuration](Configuration)
+- [CLI](CLI)
 - [Widgets](Widgets)
   - [Battery](Widgets-Battery)
   - [Clock](Widgets-Clock)

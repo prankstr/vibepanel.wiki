@@ -131,18 +131,9 @@ On-screen display for volume, brightness, and other system changes.
 | Command | Description |
 |---------|-------------|
 | `vibepanel --print-example-config` | Print example config with common options |
-| `vibepanel --print-config` | Print effective config (your settings merged with defaults) |
 | `vibepanel --check-config` | Validate config and exit |
 
-### Media Control
-
-| Command | Description |
-|---------|-------------|
-| `vibepanel media play-pause` | Toggle media playback |
-| `vibepanel media next` | Skip to next track |
-| `vibepanel media previous` | Go to previous track |
-| `vibepanel media stop` | Stop playback |
-| `vibepanel media status` | Show current playback status |
+See [CLI](CLI) for the full command reference.
 
 ## Minimal Example
 

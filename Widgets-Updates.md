@@ -10,7 +10,7 @@ System updates indicator.
 | `terminal` | string | `""` | Terminal for upgrade command (auto-detected) |
 | `background_color` | string | | Custom background color (hex) |
 
-Supported package managers: `pacman`/`paru` (Arch), `dnf` (Fedora).
+Supported package managers: `pacman`/`paru` (Arch), `dnf` (Fedora), `flatpak` (universal, auto-detected).
 
 Supported terminals: `ghostty`, `foot`, `alacritty`, `kitty`, `wezterm`, `gnome-terminal`, `konsole`.
 
@@ -23,3 +23,4 @@ Supported terminals: `ghostty`, `foot`, `alacritty`, `kitty`, `wezterm`, `gnome-
 | `.updates-count` | Update count badge |
 | `.updates-error` | Added on check failure |
 | `.updates-checking` | Added while checking |
+| `.qs-updates-header-row` | Header row (refresh button and last-check label) |

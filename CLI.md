@@ -1,0 +1,47 @@
+Command-line interface for controlling VibePanel and system services.
+
+## Global Flags
+
+| Flag | Description |
+|------|-------------|
+| `--config <path>` | Use a specific config file |
+| `-v`, `--verbose` | Increase log verbosity (repeat for more) |
+| `--print-example-config` | Print example config with common options |
+| `--check-config` | Validate config and exit |
+
+## Media Control
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel media play-pause` | Toggle media playback |
+| `vibepanel media next` | Skip to next track |
+| `vibepanel media previous` | Go to previous track |
+| `vibepanel media stop` | Stop playback |
+| `vibepanel media status` | Show current playback status |
+
+## Brightness Control
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel brightness get` | Get current brightness percentage |
+| `vibepanel brightness set <percent>` | Set brightness to a specific percentage (0-100) |
+| `vibepanel brightness inc [amount]` | Increase brightness by a percentage (default: 5) |
+| `vibepanel brightness dec [amount]` | Decrease brightness by a percentage (default: 5) |
+
+## Volume Control
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel volume get` | Get current volume percentage |
+| `vibepanel volume set <percent>` | Set volume to a specific percentage (0-150, values above 100 are overdrive) |
+| `vibepanel volume inc [amount]` | Increase volume by a percentage (default: 5) |
+| `vibepanel volume dec [amount]` | Decrease volume by a percentage (default: 5) |
+| `vibepanel volume mute` | Mute audio |
+| `vibepanel volume unmute` | Unmute audio |
+| `vibepanel volume toggle-mute` | Toggle mute state |
+
+## Idle Inhibitor
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel inhibit toggle` | Toggle idle/sleep inhibitor on the running panel |
