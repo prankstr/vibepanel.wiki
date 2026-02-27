@@ -1,6 +1,6 @@
-VibePanel runs on Wayland with Hyprland, Niri, MangoWC, or DWL.
+VibePanel runs on Wayland with [Hyprland](https://github.com/hyprwm/Hyprland), [Niri](https://github.com/niri-wm/niri), [Sway](https://github.com/swaywm/sway), [MangoWC](https://github.com/DreamMaoMao/mangowc), [DWL](https://codeberg.org/dwl/dwl.git), [miracle-wm](https://github.com/miracle-wm-org/miracle-wm) and [scroll](https://github.com/dawsers/scroll).
 
-It can run on other compositors as well but the Workspace and Window title widgets will not function.
+It can run on other compositors as well but the Workspace and Window Title widgets will not function.
 
 ## Runtime Dependencies
 
@@ -81,4 +81,10 @@ spawn-at-startup "vibepanel"
 
 ```
 exec-once = vibepanel
+```
+
+**Sway** (`~/.config/sway/config`):
+
+```
+exec vibepanel
 ```

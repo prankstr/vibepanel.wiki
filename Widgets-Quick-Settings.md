@@ -29,7 +29,7 @@ Toggle cards in the quick settings panel:
 
 **Bluetooth**: Supports device pairing with PIN/passkey authentication dialogs when required.
 
-**VPN**: Supports password-protected VPN connections. When connecting to a VPN that requires authentication, the system secret agent will prompt for credentials. The VPN card requires NetworkManager and is automatically hidden when using iwd.
+**VPN**: Supports password-protected VPN connections. VibePanel includes a built-in NetworkManager SecretAgent that handles VPN authentication with an inline password prompt directly in the panel. The VPN card requires NetworkManager and is automatically hidden when using iwd.
 
 ## Styling
 

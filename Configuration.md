@@ -27,6 +27,7 @@ Changes are reload instantly, just save and see your changes immediately.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
+| `position` | string | `"top"` | Bar position: `"top"` or `"bottom"` |
 | `size` | integer | `32` | Bar height in pixels (all sizes scale from this) |
 | `spacing` | integer | `8` | Space between widgets (pixels) |
 | `screen_margin` | integer | `0` | Distance from screen edge (pixels) |
@@ -119,10 +120,10 @@ On-screen display for volume, brightness, and other system changes.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `compositor` | string | `"auto"` | `"auto"`, `"hyprland"`, `"niri"`, or `"mango"` |
+| `compositor` | string | `"auto"` | `"auto"`, `"hyprland"`, `"niri"`, `"sway"`, `"miracle"`, `"scroll"`, or `"mango"` |
 | `pango_font_rendering` | bool | `false` | Use Pango instead of CSS for font rendering |
 
-**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, and falls back to `mango` (MangoWC/DWL). The `"mango"` backend covers both MangoWC and DWL compositors.
+**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, then `SWAYSOCK`, then `MIRACLESOCK`, and falls back to `mango` (MangoWC/DWL). The `"sway"` backend also covers Miracle WM and Scroll. The `"mango"` backend covers both MangoWC and DWL compositors.
 
 **Pango font rendering:** Enable `pango_font_rendering = true` if you see clipped glyphs or font sizing issues in layer-shell surfaces.
 

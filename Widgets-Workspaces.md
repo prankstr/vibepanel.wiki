@@ -28,6 +28,7 @@ Label types:
 | `.workspace-indicator.urgent` | Needs attention |
 | `.workspace-separator` | Separator element |
 | `.workspace-indicator-minimal` | Minimal mode indicator (`label_type = "none"`) |
+| `.workspace-indicator-long` | Indicator with label longer than 2 characters |
 | `.workspace-indicator-collapsed` | Indicator animating out during removal |
 | `.workspace-no-animate` | Applied when `animate = false` |
 
