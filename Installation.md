@@ -31,6 +31,16 @@ sudo dnf copr enable prankstr/vibepanel
 sudo dnf install vibepanel
 ```
 
+### Nix
+
+```sh
+# Try it
+nix run github:prankstr/vibepanel
+
+# Install
+nix profile install github:prankstr/vibepanel
+```
+
 ### Other
 
 Install [runtime dependencies](#runtime-dependencies) for your distro first.

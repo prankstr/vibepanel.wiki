@@ -8,6 +8,7 @@
 - [Widgets](Widgets)
   - [Battery](Widgets-Battery)
   - [Clock](Widgets-Clock)
+  - [Custom](Widgets-Custom)
   - [CPU](Widgets-CPU)
   - [Media](Widgets-Media)
   - [Memory](Widgets-Memory)
