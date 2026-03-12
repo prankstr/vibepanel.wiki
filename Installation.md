@@ -8,7 +8,7 @@ It can run on other compositors as well but the Workspace and Window Title widge
 |--------|---------|
 | Arch | `sudo pacman -S gtk4 gtk4-layer-shell libpulse upower networkmanager bluez` |
 | Fedora | `sudo dnf install gtk4 gtk4-layer-shell pulseaudio-libs upower NetworkManager bluez` |
-| Ubuntu/Debian | `sudo apt install libgtk-4-1 gtk4-layer-shell libpulse0 upower network-manager bluez` |
+| Ubuntu/Debian | `sudo apt install libgtk-4-1 libgtk4-layer-shell0 libpulse0 upower network-manager bluez` |
 
 Optional: `power-profiles-daemon` for power profile switching in the battery popover.
 
