@@ -16,6 +16,8 @@ Optional: `iwd` as an alternative to NetworkManager for Wi-Fi management (auto-d
 
 Optional: `modemmanager` for cellular/mobile network support in the network card.
 
+Optional: `cava` for the audio visualizer in the [media widget](Widgets-Media). Without it the visualizer is silently disabled.
+
 ## Install
 
 ### Arch Linux (AUR)

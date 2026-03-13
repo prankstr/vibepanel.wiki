@@ -74,6 +74,8 @@ See [Widgets](Widgets) for all available widgets, per-widget options, and more s
 |--------|------|---------|-------------|
 | `mode` | string | `"auto"` | Theme mode (see below) |
 | `accent` | string | `"#adabe0"` | `"gtk"`, `"none"`, or hex color |
+| `animations` | bool | `true` | Enable/disable all CSS transitions and animations |
+| `ripple` | bool | `true` | Enable/disable Material Design ripple effect on click |
 
 **Theme modes:**
 

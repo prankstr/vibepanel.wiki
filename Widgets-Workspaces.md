@@ -30,6 +30,7 @@ Label types:
 | `.workspace-indicator-minimal` | Minimal mode indicator (`label_type = "none"`) |
 | `.workspace-indicator-long` | Indicator with label longer than 2 characters |
 | `.workspace-indicator-collapsed` | Indicator animating out during removal |
+| `.workspace-grow-in` | Indicator animating in during creation |
 | `.workspace-no-animate` | Applied when `animate = false` |
 
 Example - pill-shaped indicators:

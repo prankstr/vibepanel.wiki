@@ -26,3 +26,5 @@ Format examples: `"%H:%M"` → `14:30`, `"%I:%M %p"` → `02:30 PM`. See [strfti
 | Class | Description |
 |-------|-------------|
 | `.clock-popover` | Calendar popover container |
+| `.show-today` | Added when viewing the current month (highlights today) |
+| `.week-number-header` | Week number column header label |

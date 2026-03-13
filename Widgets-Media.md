@@ -14,7 +14,11 @@ The widget hides automatically when no media player is available.
 | `empty_text` | string | `""` | Text when no player (empty = hide widget) |
 | `max_chars` | integer | `20` | Max text characters (0 = unlimited) |
 | `popout_opacity` | float | `1.0` | Pop-out window opacity (0.0-1.0) |
+| `visualizer` | bool | `true` | Enable audio visualizer (requires [cava](https://github.com/karlstav/cava)) |
 | `background_color` | string | | Custom background color (hex) |
+
+> [!NOTE]
+> The visualizer renders in real-time and reacts to audio, this does consume a little bit of CPU.
 
 ## Template Tokens
 
@@ -38,18 +42,21 @@ The widget hides automatically when no media player is available.
 ### Template Examples
 
 Default (art + text + controls):
+
 ```toml
 [widgets.media]
 template = "{art}{artist} - {title}{controls}"
 ```
 
 Minimal (just icon and title):
+
 ```toml
 [widgets.media]
 template = "{icon}{title}"
 ```
 
 Player icon with info:
+
 ```toml
 [widgets.media]
 template = "{player_icon}{artist} - {title}"
@@ -80,6 +87,7 @@ Control media playback from the command line:
 | `.media-player-icon` | Player app icon |
 | `.media-controls` | Controls container |
 | `.media-control-btn` | Control button |
+| `.media-bar-visualizer` | Audio waveform visualizer underline |
 | `.media-playing` | Added when playing |
 | `.media-paused` | Added when paused |
 | `.media-stopped` | Added when stopped |
@@ -93,6 +101,7 @@ Control media playback from the command line:
 | `.media-content` | Content area |
 | `.media-art` | Large album art |
 | `.media-art-placeholder` | Placeholder when no art |
+| `.media-visualizer` | Audio visualizer overlay around album art |
 | `.media-track-title` | Track title label |
 | `.media-artist` | Artist label |
 | `.media-album` | Album label |

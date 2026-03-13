@@ -32,6 +32,7 @@ Per-widget background overrides. These combine via `color-mix()` for opacity sup
 |----------|-------------|
 | `--color-accent-primary` | Primary accent (buttons, highlights). Config: `[theme] accent` |
 | `--color-accent-subtle` | Hover backgrounds (20% accent) |
+| `--color-accent-hover-bg` | Accent hover background (luminance-aware tint) |
 | `--color-accent-slider` | Slider fill color |
 | `--color-accent-text` | Text on accent backgrounds |
 
@@ -209,3 +210,13 @@ To customize the hover color, override `--color-card-overlay-hover`.
 |-------|-------------|
 | `.vp-surface-popover` | Popover surface |
 | `.widget-menu` | Widget menu popover |
+
+### Animations & Ripple
+
+| Class | Description |
+|-------|-------------|
+| `.popover-animate` | Popover with open/close transition |
+| `.popover-hidden` | Popover in hidden state (scaled down, transparent) |
+| `.vp-ripple-overlay` | Ripple effect drawing surface |
+| `.vp-ripple-wrap` | Ripple overlay wrapper (clips to border-radius) |
+| `.vp-has-ripple` | Applied to elements with ripple enabled |
