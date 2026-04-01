@@ -15,6 +15,7 @@ The widget hides automatically when no media player is available.
 | `max_chars` | integer | `20` | Max text characters (0 = unlimited) |
 | `popout_opacity` | float | `1.0` | Pop-out window opacity (0.0-1.0) |
 | `visualizer` | bool | `true` | Enable audio visualizer (requires [cava](https://github.com/karlstav/cava)) |
+| `art_radius` | integer | | Override album art corner radius. Default: uses `widgets.border_radius` |
 | `background_color` | string | | Custom background color (hex) |
 
 > [!NOTE]

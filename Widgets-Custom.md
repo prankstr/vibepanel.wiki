@@ -9,6 +9,7 @@ Custom widgets use the `custom-<name>` prefix. Each instance gets its own `[widg
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `icon` | string | | Icon name (Material Symbol or GTK icon name) |
+| `image` | string | | Path to an image file (SVG, PNG, etc.). Takes precedence over `icon` |
 | `label` | string | `""` | Static label text (also used as fallback when `exec` returns empty) |
 | `exec` | string | | Shell command whose stdout becomes the label |
 | `template` | string | | Format string with `{output}` placeholder for exec output |
@@ -51,6 +52,17 @@ tooltip = "Weather"
 max_chars = 30
 show_if = "ping -c1 -W1 1.1.1.1"
 show_if_interval = 300
+```
+
+### Distro Logo
+
+```toml
+[widgets]
+right = ["custom-distro", "clock"]
+
+[widgets.custom-distro]
+image = "/usr/share/pixmaps/distro-logo.svg"
+tooltip = "My Distro"
 ```
 
 ## Styling

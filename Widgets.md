@@ -6,8 +6,11 @@
 | [clock](Widgets-Clock) | Date and time with calendar popover |
 | [custom-\<name\>](Widgets-Custom) | User-defined widget (script output, buttons, indicators) |
 | [cpu](Widgets-CPU) | CPU usage |
+| [gpu](Widgets-GPU) | GPU usage (AMD and NVIDIA) |
+| [keyboard_layout](Widgets-Keyboard-Layout) | Keyboard layout indicator (click to cycle) |
 | [media](Widgets-Media) | MPRIS media player controls |
 | [memory](Widgets-Memory) | Memory usage |
+| [network_speed](Widgets-Network-Speed) | Network download/upload speed |
 | [notifications](Widgets-Notifications) | Notification center with Do Not Disturb |
 | [quick_settings](Widgets-Quick-Settings) | Quick settings panel |
 | [spacer](Widgets-Spacer) | Layout spacer (flexible or fixed width) |
@@ -36,6 +39,8 @@ right = [
 ```
 
 When using groups with custom colors, the first widget's `background_color` in the group applies to the entire shared background.
+
+Adjacent widgets in a group that share a popover (`cpu`, `memory`, `gpu`, `network_speed`) are automatically merged into a single visual button with a shared hover background and ripple effect. Widgets with custom `on_click_right` or `on_click_middle` handlers are excluded from merging.
 
 ## Per-Widget Options
 

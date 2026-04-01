@@ -1,6 +1,6 @@
-# CPU
-
 CPU usage monitor.
+
+Shares the system popover with [Memory](Widgets-Memory), [GPU](Widgets-GPU), and [Network Speed](Widgets-Network-Speed). When placed next to these widgets in a group, they automatically merge into a single button.
 
 ## Options
 

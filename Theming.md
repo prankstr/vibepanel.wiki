@@ -38,14 +38,16 @@ Each widget's popover can be styled with the `.<widget>-popover` class:
 }
 ```
 
-To style all popovers at once, use `.vp-surface-popover`:
+To style all popovers at once, use `.popover`:
 
 ```css
-.vp-surface-popover {
+.popover {
     background-color: #1e1e2e;
     border-radius: 12px;
 }
 ```
+
+Popover background opacity can also be set in the config with `popover_background_opacity` under `[widgets]`. See [Configuration](Configuration) for details.
 
 ## CSS Variables
 

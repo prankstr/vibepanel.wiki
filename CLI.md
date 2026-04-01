@@ -45,3 +45,22 @@ Command-line interface for controlling VibePanel and system services.
 | Command | Description |
 |---------|-------------|
 | `vibepanel inhibit toggle` | Toggle idle/sleep inhibitor on the running panel |
+
+## Bar Control
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel bar show` | Show the bar |
+| `vibepanel bar hide` | Hide the bar (releases exclusive zone) |
+| `vibepanel bar toggle` | Toggle bar show/hide |
+
+## Popover Control
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel popover show <widget>` | Show a widget's popover |
+| `vibepanel popover hide` | Dismiss the active popover |
+| `vibepanel popover hide <widget>` | Hide a specific widget's popover |
+| `vibepanel popover toggle <widget>` | Toggle a widget's popover |
+
+Widget names use hyphens in the CLI (e.g., `quick-settings`, `network-speed`).

@@ -16,6 +16,7 @@ Per-widget background overrides. These combine via `color-mix()` for opacity sup
 |----------|-------------|
 | `--widget-background-color` | Base widget background color (before opacity) |
 | `--widget-background-opacity` | Widget background opacity as percentage (e.g., `80%`) |
+| `--popover-background-opacity` | Popover background opacity (max of bar and widget opacity) |
 
 ### Foreground
 
@@ -59,7 +60,7 @@ Per-widget background overrides. These combine via `color-mix()` for opacity sup
 
 ### Shadows
 
-Shadows are applied to popovers and menus by default.
+Shadows are applied to popovers and menus by default. Disable with `shadows = false` in `[theme]` to prevent blur artifacts when compositor blur is active.
 
 | Variable | Description |
 |----------|-------------|
@@ -155,8 +156,7 @@ General classes for bar structure. Widget-specific classes are documented on eac
 
 | Class | Description |
 |-------|-------------|
-| `.widget` | Widget container |
-| `.content` | Widget inner content box |
+| `.widget` | Widget visual surface (background, border-radius) |
 | `.widget-group` | Grouped widgets container |
 
 ### Hover States
@@ -208,15 +208,16 @@ To customize the hover color, override `--color-card-overlay-hover`.
 
 | Class | Description |
 |-------|-------------|
-| `.vp-surface-popover` | Popover surface |
-| `.widget-menu` | Widget menu popover |
+| `.popover` | Popover surface (canonical class for all popovers) |
+| `.notification-toast` | Notification toast surface |
+| `.osd` | On-screen display surface |
+| `.vp-surface-popover` | Deprecated -- use `.popover` |
+| `.widget-menu` | Deprecated -- use `.popover` |
 
 ### Animations & Ripple
 
 | Class | Description |
 |-------|-------------|
-| `.popover-animate` | Popover with open/close transition |
-| `.popover-hidden` | Popover in hidden state (scaled down, transparent) |
 | `.vp-ripple-overlay` | Ripple effect drawing surface |
 | `.vp-ripple-wrap` | Ripple overlay wrapper (clips to border-radius) |
 | `.vp-has-ripple` | Applied to elements with ripple enabled |

@@ -1,6 +1,6 @@
-# Memory
-
 Memory usage monitor.
+
+Shares the system popover with [CPU](Widgets-CPU), [GPU](Widgets-GPU), and [Network Speed](Widgets-Network-Speed). When placed next to these widgets in a group, they automatically merge into a single button.
 
 ## Options
 

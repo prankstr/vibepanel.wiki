@@ -53,6 +53,7 @@ Changes are reload instantly, just save and see your changes immediately.
 | `border_radius` | integer | `40` | Widget corner roundness (% of widget height) |
 | `background_color` | string | | Override widget background (CSS color) |
 | `background_opacity` | float | `1.0` | Widget background opacity (0.0-1.0) |
+| `popover_background_opacity` | float | | Override popover background opacity (0.0-1.0). Default: max of bar and widget opacity |
 
 Widgets can be grouped to share a background:
 
@@ -76,6 +77,7 @@ See [Widgets](Widgets) for all available widgets, per-widget options, and more s
 | `accent` | string | `"#adabe0"` | `"gtk"`, `"none"`, or hex color |
 | `animations` | bool | `true` | Enable/disable all CSS transitions and animations |
 | `ripple` | bool | `true` | Enable/disable Material Design ripple effect on click |
+| `shadows` | bool | `true` | Enable/disable box-shadows on popovers. Disable to prevent blur artifacts with compositor blur |
 
 **Theme modes:**
 
@@ -128,6 +130,29 @@ On-screen display for volume, brightness, and other system changes.
 **Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, then `SWAYSOCK`, then `MIRACLESOCK`, and falls back to `mango` (MangoWC/DWL). The `"sway"` backend also covers Miracle WM and Scroll. The `"mango"` backend covers both MangoWC and DWL compositors.
 
 **Pango font rendering:** Enable `pango_font_rendering = true` if you see clipped glyphs or font sizing issues in layer-shell surfaces.
+
+## Layer Shell Namespaces
+
+Each surface has a unique namespace that compositors can use for window rules (blur, opacity, animations, etc.):
+
+| Surface | Namespace |
+|---------|-----------|
+| Bar | `vibepanel` |
+| Tooltip | `vibepanel-tooltip` |
+| Notification toast | `vibepanel-toast` |
+| OSD overlay | `vibepanel-osd` |
+| Click catcher | `vibepanel-click-catcher` |
+| Widget popovers | `vibepanel-<widget>-popover` |
+
+Example Hyprland blur rule:
+
+```ini
+layerrule {
+    match:namespace = ^vibepanel
+    blur = on
+    ignore_alpha = 0.3
+}
+```
 
 ## CLI Commands
 
