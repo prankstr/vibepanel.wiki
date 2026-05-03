@@ -69,7 +69,7 @@ For compositors without `ext-background-effect-v1`, blur the panel through compo
 ```ini
 layerrule {
     name = vibepanel_blur
-    match:namespace = ^vibepanel$
+    match:namespace = ^vibepanel.*$
     blur = on
     blur_popups = on
     ignore_alpha = 0
