@@ -18,6 +18,7 @@
   - [Notifications](Widgets-Notifications)
   - [Quick Settings](Widgets-Quick-Settings)
   - [Spacer](Widgets-Spacer)
+  - [Taskbar](Widgets-Taskbar)
   - [Tray](Widgets-Tray)
   - [Updates](Widgets-Updates)
   - [Window Title](Widgets-Window-Title)

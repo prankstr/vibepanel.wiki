@@ -37,6 +37,20 @@ Per-widget background overrides. These combine via `color-mix()` for opacity sup
 | `--color-accent-slider` | Slider fill color |
 | `--color-accent-text` | Text on accent backgrounds |
 
+### Semantic Hover Backgrounds
+
+Hover colors derived from each widget's background (automatically adjusts for custom `background_color`).
+
+| Variable | Description |
+|----------|-------------|
+| `--color-widget-hover-bg` | Widget and group hover background |
+| `--widget-hover-tint` | Tint direction: `white` for dark themes, `black` for light |
+| `--color-accent-hover-bg` | Accent-colored hover background (luminance-aware) |
+| `--color-workspace-indicator-hover-bg` | Default workspace indicator hover |
+| `--color-workspace-indicator-active-hover-bg` | Active workspace indicator hover |
+| `--color-taskbar-button-hover-bg` | Taskbar button hover background |
+| `--color-taskbar-button-active-hover-bg` | Active taskbar button hover background |
+
 ### State
 
 | Variable | Default | Description |
@@ -66,6 +80,25 @@ Shadows are applied to popovers and menus by default. Disable with `shadows = fa
 |----------|-------------|
 | `--shadow-soft` | Soft drop shadow applied to menus and popovers |
 | `--shadow-strong` | Stronger shadow for elevated surfaces |
+
+### Outline
+
+Configurable CSS border on bar, widgets, and surfaces. Configured via `[theme] outline_*` options.
+
+| Variable | Description |
+|----------|-------------|
+| `--outline-width` | Global outline width (e.g., `1px`) |
+| `--outline-color` | Global outline color |
+| `--outline-opacity` | Global outline opacity as percentage |
+| `--bar-outline-width` | Bar outline width (0px when disabled) |
+| `--bar-outline-color` | Bar outline color |
+| `--bar-outline-opacity` | Bar outline opacity |
+| `--widget-outline-width` | Widget outline width (0px when disabled) |
+| `--widget-outline-color` | Widget outline color (per-widget override possible) |
+| `--widget-outline-opacity` | Widget outline opacity |
+| `--surface-outline-width` | Popover/tooltip surface outline width (0px when disabled) |
+| `--surface-outline-color` | Surface outline color (per-widget override possible) |
+| `--surface-outline-opacity` | Surface outline opacity |
 
 ---
 
@@ -161,15 +194,17 @@ General classes for bar structure. Widget-specific classes are documented on eac
 
 ### Hover States
 
-Clickable widgets show a hover background:
+Clickable widgets show a hover background derived from their own background color:
 
 | Class | Description |
 |-------|-------------|
 | `.widget.clickable:hover` | Hover state for standalone widgets |
-| `.widget-item.clickable:hover` | Hover state for items within widget groups |
+| `.widget-item.clickable:hover` | Hover state for items in widget groups |
 | `.workspace-indicator.clickable:hover` | Hover state for workspace indicators |
+| `.taskbar-button.clickable:hover` | Hover state for taskbar buttons |
+| `.taskbar-button.active.clickable:hover` | Hover state for the active taskbar button |
 
-To customize the hover color, override `--color-card-overlay-hover`.
+To customize the hover color, override the semantic hover variables (e.g., `--color-widget-hover-bg`).
 
 ### Buttons
 

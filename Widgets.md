@@ -14,6 +14,7 @@
 | [notifications](Widgets-Notifications) | Notification center with Do Not Disturb |
 | [quick_settings](Widgets-Quick-Settings) | Quick settings panel |
 | [spacer](Widgets-Spacer) | Layout spacer (flexible or fixed width) |
+| [taskbar](Widgets-Taskbar) | Open windows as clickable buttons (Niri only) |
 | [tray](Widgets-Tray) | System tray icons |
 | [updates](Widgets-Updates) | System updates indicator |
 | [window_title](Widgets-Window-Title) | Active window title with icon |
@@ -38,9 +39,9 @@ right = [
 ]
 ```
 
-When using groups with custom colors, the first widget's `background_color` in the group applies to the entire shared background.
-
 Adjacent widgets in a group that share a popover (`cpu`, `memory`, `gpu`, `network_speed`) are automatically merged into a single visual button with a shared hover background and ripple effect. Widgets with custom `on_click_right` or `on_click_middle` handlers are excluded from merging.
+
+Non-merged widget groups (widgets that don't share a popover) paint each widget's own background color independently within the group. Merge groups render as a single button and inherit the first widget's background color.
 
 ## Per-Widget Options
 
@@ -65,6 +66,17 @@ background_color = "#f5c2e7"
 ```
 
 The `background_color` option accepts hex colors (`#rrggbb` or `#rgb`). If not specified, widgets use the theme's default background. The color respects the `background_opacity` setting and inherits to popovers.
+
+### Outline Color
+
+Set a per-widget outline color that applies to both the widget on the bar and its popover surface:
+
+```toml
+[widgets.clock]
+outline_color = "accent"   # "subtle" | "accent" | "foreground" | "#rrggbb"
+```
+
+See [Theming](Theming) for global outline configuration.
 
 ### Click Handlers
 

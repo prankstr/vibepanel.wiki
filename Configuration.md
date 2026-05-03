@@ -38,6 +38,7 @@ Changes are reload instantly, just save and see your changes immediately.
 | `outputs` | array | `[]` | Limit bar to specific outputs (empty = all) |
 | `background_color` | string | | Override bar background (CSS color) |
 | `background_opacity` | float | `0.0` | Bar background opacity (0.0-1.0) |
+| `outline` | bool | | Override theme.outline for the bar (`true` = force, `false` = suppress, omit = inherit) |
 
 **Size:** This value is the base for scaling - fonts, icons, and padding all scale proportionally.
 
@@ -54,6 +55,7 @@ Changes are reload instantly, just save and see your changes immediately.
 | `background_color` | string | | Override widget background (CSS color) |
 | `background_opacity` | float | `1.0` | Widget background opacity (0.0-1.0) |
 | `popover_background_opacity` | float | | Override popover background opacity (0.0-1.0). Default: max of bar and widget opacity |
+| `outline` | bool | | Override theme.outline for widgets (`true` = force, `false` = suppress, omit = inherit) |
 
 Widgets can be grouped to share a background:
 
@@ -65,7 +67,7 @@ right = [
 ]
 ```
 
-When you create a group with widgets that have color configured the group will get the color of the first widget in the group.
+Non-merged widget groups (widgets that don't share a popover) now paint each widget's own background color independently. Merge groups (widgets that open the same popover, like `cpu` + `memory`) still render as a single button and inherit the first widget's color.
 
 See [Widgets](Widgets) for all available widgets, per-widget options, and more spacer examples.
 
@@ -74,16 +76,27 @@ See [Widgets](Widgets) for all available widgets, per-widget options, and more s
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `mode` | string | `"auto"` | Theme mode (see below) |
-| `accent` | string | `"#adabe0"` | `"gtk"`, `"none"`, or hex color |
+| `accent` | string | `"#adabe0"` | `"gtk"`, `"none"`, or hex color. In auto mode, derives from wallpaper unless set explicitly |
 | `animations` | bool | `true` | Enable/disable all CSS transitions and animations |
 | `ripple` | bool | `true` | Enable/disable Material Design ripple effect on click |
 | `shadows` | bool | `true` | Enable/disable box-shadows on popovers. Disable to prevent blur artifacts with compositor blur |
+| `scheme` | string | | Material You polarity: `"dark"` or `"light"` (auto mode only). Omit to derive from wallpaper luminance |
+| `popover` | string | | Popover color polarity override: `"dark"` or `"light"`. Runs popovers on the specified scheme regardless of the bar's theme |
+| `wallpaper` | string | | Explicit wallpaper path for auto mode. Supports `~` expansion (default: auto-detect from wallpaper daemon) |
+| `blur` | bool | `false` | Enable panel-controlled blur via `ext-background-effect-v1` Wayland protocol |
+| `outline` | bool | `false` | Decorative CSS border on bar, widgets, and popover surfaces |
+| `outline_width` | integer | `1` | Outline width in pixels (1-4) |
+| `outline_color` | string | `"accent"` | Outline color: `"subtle"`, `"accent"`, `"foreground"`, or hex color |
+| `outline_opacity` | float | `1.0` | Outline opacity (0.0-1.0) |
+
+> [!WARNING]
+> In v0.14.0, `mode = "auto"` was repurposed from widget-background-luminance detection (previously a mostly useless feature) to wallpaper-adaptive Material You theming. If you relied on the old behavior, set `mode` to `"dark"` or `"light"` explicitly.
 
 **Theme modes:**
 
-- `dark` / `light` - Fixed dark or light theme
+- `auto` - Derive a Material You palette from your wallpaper (detects hyprpaper, swww/awww, wpaperd, waypaper)
 - `gtk` - Derive colors from your GTK theme
-- `auto` - Detect from widget background luminance
+- `dark` / `light` - Fixed dark or light theme
 
 **Icons** (`[theme.icons]`):
 
@@ -119,6 +132,7 @@ On-screen display for volume, brightness, and other system changes.
 | `enabled` | bool | `true` | Enable/disable OSD |
 | `position` | string | `"bottom"` | `"bottom"`, `"top"`, `"left"`, or `"right"` |
 | `timeout_ms` | integer | `1500` | How long OSD stays visible (milliseconds) |
+| `show_value` | bool | `false` | Show current numeric value next to the bar |
 
 ## `[advanced]`
 

@@ -6,16 +6,19 @@ Workspace indicators with click-to-switch support.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `label_type` | string | `"none"` | `"icons"`, `"numbers"`, or `"none"` |
+| `label_type` | string | `"none"` | `"icons"`, `"name"`, `"index"`, or `"none"` |
 | `separator` | string | `""` | Separator between indicators |
-| `animate` | bool | `true` | Enable smooth indicator animations |
+| `animate` | bool | | Enable smooth indicator animations. Default: inherits `theme.animations` |
+| `filter_by_output` | bool | `true` | Show only workspaces on this bar's output |
+| `show_unoccupied` | bool | `false` | Show empty workspaces (no windows) |
 | `background_color` | string | | Custom background color (hex) |
 
 Label types:
 
 - `icons` - Symbols: `●` (active), `○` (occupied), `◆` (urgent)
-- `numbers` - Workspace names/numbers
-- `none` - Minimal dots (CSS-styled)
+- `name` - Workspace names.
+- `index` - Numeric position (1, 2, 3…). Falls back to name if unavailable
+- `none` - Minimal dots
 
 ## Styling
 
