@@ -158,16 +158,6 @@ Each surface has a unique namespace that compositors can use for window rules (b
 | Click catcher | `vibepanel-click-catcher` |
 | Widget popovers | `vibepanel-<widget>-popover` |
 
-Example Hyprland blur rule:
-
-```ini
-layerrule {
-    match:namespace = ^vibepanel
-    blur = on
-    ignore_alpha = 0.3
-}
-```
-
 ## CLI Commands
 
 | Command | Description |
