@@ -24,7 +24,8 @@
   - [Window Title](Widgets-Window-Title)
   - [Workspaces](Widgets-Workspaces)
 - [Theming](Theming)
-- [CSS Variables](CSS-Variables)
+  - [Blur](Blur)
+- [CSS](CSS)
 
 ---
 

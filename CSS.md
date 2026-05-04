@@ -1,4 +1,13 @@
-All CSS variables are set on `:root` and can be overridden in your `style.css`.
+Most theme values are exposed as CSS variables on `:root`, and VibePanel also provides structural classes for targeting bars, widgets, popovers, and common UI elements. Override them in your `style.css`. For example:
+
+```css
+:root {
+    --color-accent-primary: #e06c75;
+    --color-state-success: #98c379;
+    --color-state-warning: #d19a66;
+    --color-state-urgent: #e06c75;
+}
+```
 
 ## Color Variables
 
@@ -206,6 +215,28 @@ Clickable widgets show a hover background derived from their own background colo
 
 To customize the hover color, override the semantic hover variables (e.g., `--color-widget-hover-bg`).
 
+### Surfaces
+
+| Class | Description |
+|-------|-------------|
+| `.popover` | Popover surface (canonical class for all popovers) |
+| `.notification-toast` | Notification toast surface |
+| `.osd` | On-screen display surface |
+| `.vp-surface-popover` | Deprecated -- use `.popover` |
+| `.widget-menu` | Deprecated -- use `.popover` |
+
+### Animations & Ripple
+
+| Class | Description |
+|-------|-------------|
+| `.vp-ripple-overlay` | Ripple effect drawing surface |
+| `.vp-ripple-wrap` | Ripple overlay wrapper (clips to border-radius) |
+| `.vp-has-ripple` | Applied to elements with ripple enabled |
+
+---
+
+## Utility Classes
+
 ### Buttons
 
 | Class | Description |
@@ -239,20 +270,44 @@ To customize the hover color, override the semantic hover variables (e.g., `--co
 |-------|-------------|
 | `.service-unavailable` | Unavailable/disabled service state (uses `--color-foreground-disabled`) |
 
-### Surfaces
+---
 
-| Class | Description |
-|-------|-------------|
-| `.popover` | Popover surface (canonical class for all popovers) |
-| `.notification-toast` | Notification toast surface |
-| `.osd` | On-screen display surface |
-| `.vp-surface-popover` | Deprecated -- use `.popover` |
-| `.widget-menu` | Deprecated -- use `.popover` |
+## Styling Widgets
 
-### Animations & Ripple
+All widgets have CSS classes for their containers and labels that you can target:
 
-| Class | Description |
-|-------|-------------|
-| `.vp-ripple-overlay` | Ripple effect drawing surface |
-| `.vp-ripple-wrap` | Ripple overlay wrapper (clips to border-radius) |
-| `.vp-has-ripple` | Applied to elements with ripple enabled |
+```css
+.clock {
+    background-color: #1e1e2e;
+    padding: 0px 40px;
+}
+
+.clock-label {
+    font-size: 20px;
+    font-family: "JetBrains Mono";
+    color: yellow;
+}
+```
+
+See [Widgets](Widgets) for each widget's available CSS classes.
+
+## Styling Popovers
+
+Each widget's popover can be styled with the `.<widget>-popover` class:
+
+```css
+.clock-popover {
+    background-color: #1e1e2e;
+}
+```
+
+To style all popovers at once, use `.popover`:
+
+```css
+.popover {
+    background-color: #1e1e2e;
+    border-radius: 12px;
+}
+```
+
+Popover background opacity can also be set in the config with `popover_background_opacity` under `[widgets]`. See [Configuration](Configuration) for details.
