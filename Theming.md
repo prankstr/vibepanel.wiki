@@ -28,15 +28,15 @@ Wallpaper detection works with:
 ```toml
 [theme]
 mode = "auto"
-# scheme = "dark"           # Force light/dark polarity (omit = auto-derive from luminance)
+# scheme = "dark"           # "dark", "light", or "gtk" (follow GTK/system preference)
 # popover = "light"  # Opposite-polarity popovers for hybrid look
 # accent = "#adabe0"        # Override wallpaper-derived accent
 # wallpaper = "/path/to/image.png"  # Explicit wallpaper (default: auto-detect)
 ```
 
-When `scheme` is not set, light/dark is auto-derived from the wallpaper's average luminance. Bright wallpapers produce a light theme, dark wallpapers produce a dark theme. Set `scheme` to `"dark"` or `"light"` to override.
+When `scheme` is not set, light/dark is auto-derived from the wallpaper's average luminance. Bright wallpapers produce a light theme, dark wallpapers produce a dark theme. Set `scheme` to `"dark"` or `"light"` to override, or `"gtk"` to follow the GTK/system color-scheme preference in auto mode.
 
-The accent color is derived from the wallpaper by default. Set `accent` to any hex color to override. `accent = "none"` gives a monochrome look (foreground color as accent). `accent = "gtk"` has no effect in auto mode.
+The accent color is derived from the wallpaper by default. Set `accent` to any hex color to override, `"none"` for monochrome, or `"gtk"` to use GTK's accent color.
 
 ## Color Overrides
 

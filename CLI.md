@@ -33,7 +33,7 @@ Command-line interface for controlling VibePanel and system services.
 | Command | Description |
 |---------|-------------|
 | `vibepanel volume get` | Get current volume percentage |
-| `vibepanel volume set <percent>` | Set volume to a specific percentage (0-150, values above 100 are overdrive) |
+| `vibepanel volume set <percent>` | Set volume to a specific percentage. Values above 100 require `[audio].allow_overdrive = true` |
 | `vibepanel volume inc [amount]` | Increase volume by a percentage (default: 5) |
 | `vibepanel volume dec [amount]` | Decrease volume by a percentage (default: 5) |
 | `vibepanel volume mute` | Mute audio |

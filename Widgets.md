@@ -14,9 +14,10 @@
 | [notifications](Widgets-Notifications) | Notification center with Do Not Disturb |
 | [quick_settings](Widgets-Quick-Settings) | Quick settings panel |
 | [spacer](Widgets-Spacer) | Layout spacer (flexible or fixed width) |
-| [taskbar](Widgets-Taskbar) | Open windows as clickable buttons (Niri only) |
+| [taskbar](Widgets-Taskbar) | Open windows as clickable buttons (Niri and MangoWC) |
 | [tray](Widgets-Tray) | System tray icons |
 | [updates](Widgets-Updates) | System updates indicator |
+| [weather](Widgets-Weather) | Current weather with forecast popover |
 | [window_title](Widgets-Window-Title) | Active window title with icon |
 | [workspaces](Widgets-Workspaces) | Workspace indicators (click to switch) |
 

@@ -19,6 +19,11 @@ Toggle cards in the quick settings panel:
 | `updates` | bool | `true` | |
 | `vpn_close_on_connect` | bool | `true` | Close panel when VPN connects |
 | `audio_scroll_percentage` | integer | `5` | Volume change per scroll tick (% points, 1-25) |
+| `shutdown_command` | string | `"systemctl poweroff"` | Command for shutdown action |
+| `reboot_command` | string | `"systemctl reboot"` | Command for reboot action |
+| `suspend_command` | string | `"systemctl suspend"` | Command for suspend action |
+| `lock_command` | string | `"loginctl lock-session"` | Command for lock action |
+| `logout_command` | string | `""` | Command for logout action. Empty = compositor-aware default logout |
 | `background_color` | string | | Custom background color (hex) |
 
 ## Features
@@ -27,9 +32,22 @@ Toggle cards in the quick settings panel:
 
 **Volume scroll**: Adjust volume by scrolling the mouse wheel while hovering the audio icon in the quick settings widget.
 
+**Overdrive**: Set `[audio].allow_overdrive = true` to allow volume controls above 100%.
+
 **Bluetooth**: Supports device pairing with PIN/passkey authentication dialogs when required.
 
 **VPN**: Supports password-protected VPN connections. VibePanel includes a built-in NetworkManager SecretAgent that handles VPN authentication with an inline password prompt directly in the panel. The VPN card requires NetworkManager and is automatically hidden when using iwd.
+
+**Power commands**: Override shutdown/reboot/suspend/lock/logout commands when the defaults do not match your session:
+
+```toml
+[widgets.quick_settings]
+shutdown_command = "loginctl poweroff"
+reboot_command = "loginctl reboot"
+suspend_command = "loginctl suspend"
+lock_command = "loginctl lock-session"
+logout_command = "niri msg action quit"
+```
 
 ## Styling
 

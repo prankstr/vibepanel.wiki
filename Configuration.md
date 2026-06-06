@@ -21,13 +21,13 @@ vibepanel --print-example-config > ~/.config/vibepanel/config.toml
 
 There is also a [minimal example](#minimal-example) at the bottom of this page.
 
-Changes are reload instantly, just save and see your changes immediately.
+Changes reload instantly, just save and see your changes immediately.
 
 ## `[bar]`
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `position` | string | `"top"` | Bar position: `"top"` or `"bottom"` |
+| `position` | string | `"top"` | Bar position: `"top"`, `"bottom"`, `"left"`, or `"right"` |
 | `size` | integer | `32` | Bar height in pixels (all sizes scale from this) |
 | `spacing` | integer | `8` | Space between widgets (pixels) |
 | `screen_margin` | integer | `0` | Distance from screen edge (pixels) |
@@ -80,7 +80,7 @@ See [Widgets](Widgets) for all available widgets, per-widget options, and more s
 | `animations` | bool | `true` | Enable/disable all CSS transitions and animations |
 | `ripple` | bool | `true` | Enable/disable Material Design ripple effect on click |
 | `shadows` | bool | `true` | Enable/disable box-shadows on popovers. Disable to prevent blur artifacts with compositor blur |
-| `scheme` | string | | Material You polarity: `"dark"` or `"light"` (auto mode only). Omit to derive from wallpaper luminance |
+| `scheme` | string | | Material You polarity: `"dark"`, `"light"`, or `"gtk"` (auto mode only). `"gtk"` follows the GTK/system light/dark preference while keeping wallpaper-derived colors. Omit to derive from wallpaper luminance |
 | `popover` | string | | Popover color polarity override: `"dark"` or `"light"`. Runs popovers on the specified scheme regardless of the bar's theme |
 | `wallpaper` | string | | Explicit wallpaper path for auto mode. Supports `~` expansion (default: auto-detect from wallpaper daemon) |
 | `blur` | bool | `false` | Enable panel-controlled blur via `ext-background-effect-v1` Wayland protocol |
@@ -111,7 +111,6 @@ The `weight` option only applies when using `theme = "material"`.
 
 | Option | Type | Default |
 |--------|------|---------|
-| `success` | string | `"#4a7a4a"` |
 | `warning` | string | `"#e5c07b"` |
 | `urgent` | string | `"#ff6b6b"` |
 
@@ -120,8 +119,33 @@ The `weight` option only applies when using `theme = "material"`.
 | Option | Type | Default |
 |--------|------|---------|
 | `font_family` | string | `"monospace"` |
+| `font_scale` | float | `0.6` |
+
+`font_scale` accepts values between `0.1` and `1.0`.
 
 See [Theming](Theming) for full theming reference.
+
+## `[audio]`
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `allow_overdrive` | bool | `false` | Allow output and microphone volume above 100%, capped at PulseAudio's recommended UI maximum |
+
+## `[weather]`
+
+Shared weather data settings used by the [Weather](Widgets-Weather) widget and by clock popovers with `show_weather = true`.
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `auto_locate` | bool | `false` | Resolve location automatically when no explicit location is configured |
+| `location` | string | | City or place name to geocode |
+| `latitude` | float | | Explicit latitude |
+| `longitude` | float | | Explicit longitude |
+| `units` | string | `"metric"` | `"metric"` or `"imperial"` |
+| `wind_units` | string | | `"km/h"`, `"mph"`, or `"m/s"`. Default: `m/s` for metric, `mph` for imperial |
+| `refresh_interval` | integer | `900` | Refresh interval in seconds. Minimum: `600` |
+
+Use either `location`, or both `latitude` and `longitude`.
 
 ## `[osd]`
 
@@ -172,20 +196,16 @@ See [CLI](CLI) for the full command reference.
 ```toml
 [bar]
 size = 32
-background_opacity = 0.0
+background_opacity = 1.0
 
 [widgets]
 left = ["workspaces", "window_title"]
 center = ["media"]
 right = ["quick_settings", "battery", "clock", "notifications"]
-background_opacity = 1.0
 
 [theme]
-mode = "dark"
-accent = "#adabe0"
+mode = "auto"
 
-[theme.icons]
-theme = "material"
 ```
 
 ## More Examples

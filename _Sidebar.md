@@ -21,6 +21,7 @@
   - [Taskbar](Widgets-Taskbar)
   - [Tray](Widgets-Tray)
   - [Updates](Widgets-Updates)
+  - [Weather](Widgets-Weather)
   - [Window Title](Widgets-Window-Title)
   - [Workspaces](Widgets-Workspaces)
 - [Theming](Theming)

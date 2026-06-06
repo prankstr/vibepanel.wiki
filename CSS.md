@@ -3,7 +3,6 @@ Most theme values are exposed as CSS variables on `:root`, and VibePanel also pr
 ```css
 :root {
     --color-accent-primary: #e06c75;
-    --color-state-success: #98c379;
     --color-state-warning: #d19a66;
     --color-state-urgent: #e06c75;
 }
@@ -41,7 +40,6 @@ Per-widget background overrides. These combine via `color-mix()` for opacity sup
 | Variable | Description |
 |----------|-------------|
 | `--color-accent-primary` | Primary accent (buttons, highlights). Config: `[theme] accent` |
-| `--color-accent-subtle` | Hover backgrounds (20% accent) |
 | `--color-accent-hover-bg` | Accent hover background (luminance-aware tint) |
 | `--color-accent-slider` | Slider fill color |
 | `--color-accent-text` | Text on accent backgrounds |
@@ -64,7 +62,6 @@ Hover colors derived from each widget's background (automatically adjusts for cu
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `--color-state-success` | `#4a7a4a` | Success/positive. Config: `[theme.states] success` |
 | `--color-state-warning` | `#e5c07b` | Warning/caution. Config: `[theme.states] warning` |
 | `--color-state-urgent` | `#ff6b6b` | Error/critical. Config: `[theme.states] urgent` |
 
@@ -74,11 +71,7 @@ Hover colors derived from each widget's background (automatically adjusts for cu
 |----------|-------------|
 | `--color-card-overlay` | Base card overlay |
 | `--color-card-overlay-hover` | Hover state |
-| `--color-card-overlay-subtle` | Subtle highlight |
-| `--color-card-overlay-strong` | Active/pressed state |
 | `--color-border-subtle` | Subtle borders |
-| `--color-row-background` | Row background |
-| `--color-row-background-hover` | Row hover state |
 | `--color-slider-track` | Unfilled slider track |
 
 ### Shadows
@@ -88,7 +81,6 @@ Shadows are applied to popovers and menus by default. Disable with `shadows = fa
 | Variable | Description |
 |----------|-------------|
 | `--shadow-soft` | Soft drop shadow applied to menus and popovers |
-| `--shadow-strong` | Stronger shadow for elevated surfaces |
 
 ### Outline
 
@@ -120,20 +112,15 @@ All sizes scale proportionally from `bar.size` in your config.
 | Variable | Description |
 |----------|-------------|
 | `--bar-height` | Bar height |
-| `--bar-padding-y` | Vertical padding above widgets |
-| `--bar-padding-y-bottom` | Vertical padding below widgets (0 in islands mode) |
 | `--widget-height` | Widget height |
-| `--widget-padding-x` | Widget horizontal padding |
-| `--widget-padding-y` | Widget vertical padding |
-| `--widget-opacity` | Widget background opacity. Config: `[widgets] background_opacity` |
+| `--widget-padding-cross` | Widget cross-axis padding (e.g. vertical padding in a horizontal bar) |
 
 ### Spacing
 
 | Variable | Description |
 |----------|-------------|
-| `--spacing-internal` | Internal element spacing |
-| `--spacing-widget-edge` | Widget content edge padding |
-| `--spacing-widget-gap` | Gap between widget children |
+| `--widget-padding-adjust` | Additive widget content padding offset |
+| `--widget-gap-adjust` | Additive widget content gap offset |
 
 ### Border Radii
 
@@ -143,7 +130,6 @@ All sizes scale proportionally from `bar.size` in your config.
 | `--radius-widget` | Widget corner radius |
 | `--radius-surface` | Popover/menu corner radius |
 | `--radius-pill` | Small pill shapes |
-| `--radius-factor` | Scaling factor for fixed-size elements (0.0 at 0%, 1.0 at 50%+) |
 
 ### Sliders
 
@@ -177,7 +163,6 @@ All sizes scale proportionally from `bar.size` in your config.
 | Variable | Description |
 |----------|-------------|
 | `--icon-size` | Standard icon size |
-| `--pixmap-icon-size` | System tray icon size |
 
 ---
 
@@ -193,6 +178,8 @@ General classes for bar structure. Widget-specific classes are documented on eac
 | `.bar-section--left` | Left section |
 | `.bar-section--center` | Center section |
 | `.bar-section--right` | Right section |
+
+Override bar padding with normal CSS properties on `.bar`, for example `.bar { padding-top: 8px; }`.
 
 ### Widgets
 

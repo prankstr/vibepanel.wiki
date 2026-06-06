@@ -8,6 +8,7 @@ VibePanel includes its own notification daemon.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
+| `toast_position` | string | `"top-right"` | Toast corner/edge: `"top-right"`, `"top-center"`, `"top-left"`, `"bottom-right"`, `"bottom-center"`, or `"bottom-left"` |
 | `background_color` | string | | Custom background color (hex) |
 
 ## Styling

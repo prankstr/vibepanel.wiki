@@ -26,9 +26,16 @@ Optional: `cava` for the audio visualizer in the [media widget](Widgets-Media). 
 yay -S vibepanel-bin
 ```
 
-### Fedora (COPR)
+### Fedora
 
 ```sh
+# Install RPM with the Terra Repository: https://terrapkg.com/
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+sudo dnf install vibepanel
+```
+
+```sh
+# Install with COPR
 sudo dnf copr enable prankstr/vibepanel
 sudo dnf install vibepanel
 ```

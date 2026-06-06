@@ -7,8 +7,13 @@ Shares the system popover with [Memory](Widgets-Memory), [GPU](Widgets-GPU), and
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `show_icon` | bool | `true` | Show icon |
-| `show_percentage` | bool | `true` | Show percentage |
+| `show_percentage` | bool | `true` | Show value label. Legacy name; it also gates temperature output |
+| `format` | string | `"usage"` | `"usage"`, `"temperature"` / `"temp"`, or `"both"` |
 | `background_color` | string | | Custom background color (hex) |
+
+Format examples: `"usage"` -> `76%`, `"temperature"` -> `72°C`, `"both"` -> `76% 72°C`.
+
+In vertical bar mode, `"both"` is compacted to fit the side bar.
 
 ## Styling
 
