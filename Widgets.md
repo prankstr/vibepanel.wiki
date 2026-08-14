@@ -8,6 +8,7 @@
 | [cpu](Widgets-CPU) | CPU usage |
 | [gpu](Widgets-GPU) | GPU usage (AMD and NVIDIA) |
 | [keyboard_layout](Widgets-Keyboard-Layout) | Keyboard layout indicator (click to cycle) |
+| [mango_layout](Widgets-Mango-Layout) | Per-output Mango layout indicator and chooser |
 | [media](Widgets-Media) | MPRIS media player controls |
 | [memory](Widgets-Memory) | Memory usage |
 | [network_speed](Widgets-Network-Speed) | Network download/upload speed |
@@ -41,6 +42,8 @@ right = [
 ```
 
 Adjacent widgets in a group that share a popover (`cpu`, `memory`, `gpu`, `network_speed`) are automatically merged into a single visual button with a shared hover background and ripple effect. Widgets with custom `on_click_right` or `on_click_middle` handlers are excluded from merging.
+
+Clock and weather widgets in the same group also merge into one button with a shared calendar/weather popover. Set `[widgets.clock] show_weather = false` to keep them separate.
 
 Non-merged widget groups (widgets that don't share a popover) paint each widget's own background color independently within the group. Merge groups render as a single button and inherit the first widget's background color.
 

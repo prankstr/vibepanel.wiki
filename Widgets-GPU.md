@@ -1,6 +1,6 @@
 GPU usage/temp monitor with AMD and NVIDIA support.
 
-By default, the widget auto-detects and prefers discrete GPUs over integrated ones. Use `device` to select a specific GPU by index.
+By default, the widget auto-detects one preferred GPU. Use `devices` to monitor all GPUs, one index or a list of indexes.
 
 Shares the system popover with [CPU](Widgets-CPU), [Memory](Widgets-Memory), and [Network Speed](Widgets-Network-Speed). When placed next to these widgets in a group they automatically merge into a single button.
 
@@ -10,7 +10,8 @@ Shares the system popover with [CPU](Widgets-CPU), [Memory](Widgets-Memory), and
 |--------|------|---------|-------------|
 | `show_icon` | bool | `true` | Show GPU icon |
 | `format` | string | `"usage"` | `"usage"`, `"temperature"` / `"temp"`, or `"both"` |
-| `device` | integer | | Select GPU by index (default: auto-detect, prefers discrete) |
+| `devices` | string, integer, or array | `"auto"` | `"auto"`, `"all"`, one zero-based index, or an ordered list of indices |
+| `stable_width` | bool | `true` | Reserve label width for common values to reduce visual jitter |
 | `background_color` | string | | Custom background color (hex) |
 
 Format examples: `"usage"` -> `76%`, `"temperature"` -> `72°C`, `"both"` -> `76% 72°C`
@@ -24,15 +25,22 @@ Format examples: `"usage"` -> `76%`, `"temperature"` -> `72°C`, `"both"` -> `76
 | `.gpu` | Widget container |
 | `.gpu-icon` | GPU icon |
 | `.gpu-label` | Usage/temperature label |
-| `.gpu-high` | Added when GPU usage ≥90% |
-| `.gpu-suspended` | Added when GPU is in power-saving suspend |
+| `.gpu-high` | Added when any selected GPU has usage ≥90% |
+| `.gpu-suspended` | Added when all selected GPUs are runtime-suspended |
 
 ### System Popover
 
-The GPU section in the shared system popover shows usage and VRAM progress bars, clock speed, power draw, and temperature.
+The widget opens the shared system popover and shows a usage history graph, VRAM, clock speed, power draw and temperature for every selected GPU.
 
 | Class | Description |
 |-------|-------------|
 | `.system-gpu-card` | GPU card |
 | `.system-gpu-title` | Title row (icon + GPU label + metrics) |
-| `.system-gpu-metrics` | Secondary metrics label (clock, power, temperature) |
+
+## NVIDIA Troubleshooting
+
+VibePanel normally discovers NVML automatically. For nonstandard driver layouts, set `VIBEPANEL_NVML_PATH` to the full library path:
+
+```sh
+VIBEPANEL_NVML_PATH=/custom/path/libnvidia-ml.so.1 vibepanel
+```

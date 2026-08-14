@@ -8,6 +8,17 @@ Most theme values are exposed as CSS variables on `:root`, and VibePanel also pr
 }
 ```
 
+## Files, Imports, and Hot Reload
+
+VibePanel loads `style.css` from the active config directory, `$XDG_CONFIG_HOME/vibepanel`, `~/.config/vibepanel`, or the current directory.
+
+Stylesheets can be split with `@import`. Relative paths resolve from the stylesheet containing the import and changes to imported files hot reload automatically:
+
+```css
+/* ~/.config/vibepanel/style.css */
+@import "../../.cache/wal/vibepanel.css";
+```
+
 ## Color Variables
 
 ### Background

@@ -11,6 +11,8 @@ Shares the system popover with [CPU](Widgets-CPU), [Memory](Widgets-Memory), and
 | `format` | string | `"both"` | `"both"`, `"download"` / `"dl"`, or `"upload"` / `"ul"` |
 | `background_color` | string | | Custom background color (hex) |
 
+The widget opens the shared system popover and shows aggregate download and upload history across interfaces.
+
 ## Styling
 
 | Class | Description |

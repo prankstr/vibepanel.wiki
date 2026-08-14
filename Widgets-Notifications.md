@@ -11,6 +11,15 @@ VibePanel includes its own notification daemon.
 | `toast_position` | string | `"top-right"` | Toast corner/edge: `"top-right"`, `"top-center"`, `"top-left"`, `"bottom-right"`, `"bottom-center"`, or `"bottom-left"` |
 | `background_color` | string | | Custom background color (hex) |
 
+## CLI
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel notifications unread` | Print the current unread notification count |
+
+>[!NOTE]
+> This requires that VibePanel is the active notification daemon.
+
 ## Styling
 
 ### Bar Widget

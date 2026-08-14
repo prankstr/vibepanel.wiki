@@ -19,6 +19,7 @@ Toggle cards in the quick settings panel:
 | `updates` | bool | `true` | |
 | `vpn_close_on_connect` | bool | `true` | Close panel when VPN connects |
 | `audio_scroll_percentage` | integer | `5` | Volume change per scroll tick (% points, 1-25) |
+| `remember_expanded_state` | bool | `false` | Keep expandable cards open across panel close/reopen |
 | `shutdown_command` | string | `"systemctl poweroff"` | Command for shutdown action |
 | `reboot_command` | string | `"systemctl reboot"` | Command for reboot action |
 | `suspend_command` | string | `"systemctl suspend"` | Command for suspend action |
@@ -33,6 +34,10 @@ Toggle cards in the quick settings panel:
 **Volume scroll**: Adjust volume by scrolling the mouse wheel while hovering the audio icon in the quick settings widget.
 
 **Overdrive**: Set `[audio].allow_overdrive = true` to allow volume controls above 100%.
+
+**Application audio**: The expanded audio card lists active playback streams with individual volume sliders and mute buttons. This uses the PulseAudio protocol and also works with PipeWire through `pipewire-pulse`.
+
+**Expanded card state**: Set `remember_expanded_state = true` to keep expanded cards open when Quick Settings is closed and reopened. Authentication dialogs, focus, and scroll position still reset.
 
 **Bluetooth**: Supports device pairing with PIN/passkey authentication dialogs when required.
 
@@ -86,3 +91,18 @@ logout_command = "niri msg action quit"
 | `.qs-audio-output` | Audio output slider row |
 | `.qs-audio-mic` | Microphone input slider row |
 | `.qs-brightness` | Brightness slider row |
+
+**Application audio:**
+
+| Class | Description |
+|-------|-------------|
+| `.qs-app-volume-list` | Application stream list |
+| `.qs-app-volume-row` | Application stream row |
+| `.qs-app-volume-icon-slot` | Application icon container |
+| `.qs-app-volume-icon` | Application icon |
+| `.qs-app-volume-icon-fallback` | Fallback application icon |
+| `.qs-app-volume-title` | Application name |
+| `.qs-app-volume-description` | Stream description |
+| `.qs-app-volume-value` | Stream volume value |
+| `.qs-app-volume-slider` | Stream volume slider |
+| `.qs-app-volume-mute` | Stream mute button |

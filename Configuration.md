@@ -50,7 +50,7 @@ Changes reload instantly, just save and see your changes immediately.
 |--------|------|---------|-------------|
 | `left` | array | `["workspaces", "window_title"]` | Widgets on the left |
 | `center` | array | `["media"]` | Widgets in the center |
-| `right` | array | `[...]` | Widgets on the right |
+| `right` | array | `["tray", "updates", "cpu", "quick_settings", "battery", "clock", "notifications"]` | Widgets on the right |
 | `border_radius` | integer | `40` | Widget corner roundness (% of widget height) |
 | `background_color` | string | | Override widget background (CSS color) |
 | `background_opacity` | float | `1.0` | Widget background opacity (0.0-1.0) |
@@ -75,7 +75,7 @@ See [Widgets](Widgets) for all available widgets, per-widget options, and more s
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `mode` | string | `"auto"` | Theme mode (see below) |
+| `mode` | string | `"dark"` | Theme mode (see below) |
 | `accent` | string | `"#adabe0"` | `"gtk"`, `"none"`, or hex color. In auto mode, derives from wallpaper unless set explicitly |
 | `animations` | bool | `true` | Enable/disable all CSS transitions and animations |
 | `ripple` | bool | `true` | Enable/disable Material Design ripple effect on click |
@@ -85,12 +85,9 @@ See [Widgets](Widgets) for all available widgets, per-widget options, and more s
 | `wallpaper` | string | | Explicit wallpaper path for auto mode. Supports `~` expansion (default: auto-detect from wallpaper daemon) |
 | `blur` | bool | `false` | Enable panel-controlled blur via `ext-background-effect-v1` Wayland protocol |
 | `outline` | bool | `false` | Decorative CSS border on bar, widgets, and popover surfaces |
-| `outline_width` | integer | `1` | Outline width in pixels (1-4) |
+| `outline_width` | integer | `1` | Outline width in pixels (0-4; 0 disables it visibly) |
 | `outline_color` | string | `"accent"` | Outline color: `"subtle"`, `"accent"`, `"foreground"`, or hex color |
 | `outline_opacity` | float | `1.0` | Outline opacity (0.0-1.0) |
-
-> [!WARNING]
-> In v0.14.0, `mode = "auto"` was repurposed from widget-background-luminance detection (previously a mostly useless feature) to wallpaper-adaptive Material You theming. If you relied on the old behavior, set `mode` to `"dark"` or `"light"` explicitly.
 
 **Theme modes:**
 
@@ -165,7 +162,7 @@ On-screen display for volume, brightness, and other system changes.
 | `compositor` | string | `"auto"` | `"auto"`, `"hyprland"`, `"niri"`, `"sway"`, `"miracle"`, `"scroll"`, or `"mango"` |
 | `pango_font_rendering` | bool | `false` | Use Pango instead of CSS for font rendering |
 
-**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, then `SWAYSOCK`, then `MIRACLESOCK`, and falls back to `mango` (MangoWC/DWL). The `"sway"` backend also covers Miracle WM and Scroll. The `"mango"` backend covers both MangoWC and DWL compositors.
+**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, `SWAYSOCK`, `MIRACLESOCK`, and `MANGO_INSTANCE_SIGNATURE`, before falling back to Mango. The `"sway"` backend also covers Miracle WM and Scroll.
 
 **Pango font rendering:** Enable `pango_font_rendering = true` if you see clipped glyphs or font sizing issues in layer-shell surfaces.
 
@@ -190,6 +187,10 @@ Each surface has a unique namespace that compositors can use for window rules (b
 | `vibepanel --check-config` | Validate config and exit |
 
 See [CLI](CLI) for the full command reference.
+
+## Custom CSS
+
+Place `style.css` beside the active config file. Relative `@import` paths resolve from the importing stylesheet, and imported local files hot reload. See [CSS](CSS) for search paths, variables, classes, and examples.
 
 ## Minimal Example
 

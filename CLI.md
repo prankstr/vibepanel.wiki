@@ -46,6 +46,15 @@ Command-line interface for controlling VibePanel and system services.
 |---------|-------------|
 | `vibepanel inhibit toggle` | Toggle idle/sleep inhibitor on the running panel |
 
+## Notification State
+
+| Command | Description |
+|---------|-------------|
+| `vibepanel notifications unread` | Print the current unread notification count |
+
+>[!NOTE]
+> This requires that VibePanel is the active notification daemon.
+
 ## Bar Control
 
 | Command | Description |

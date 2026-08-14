@@ -61,6 +61,8 @@ Weather can also be embedded in the clock/calendar popover:
 show_weather = true
 ```
 
+Clock and weather widgets in the same widget group merge into one calendar/weather button automatically. Explicitly set `show_weather = false` to keep them separate.
+
 ## Styling
 
 ### Bar Widget

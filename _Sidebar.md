@@ -12,6 +12,7 @@
   - [CPU](Widgets-CPU)
   - [GPU](Widgets-GPU)
   - [Keyboard Layout](Widgets-Keyboard-Layout)
+  - [Mango Layout](Widgets-Mango-Layout)
   - [Media](Widgets-Media)
   - [Memory](Widgets-Memory)
   - [Network Speed](Widgets-Network-Speed)

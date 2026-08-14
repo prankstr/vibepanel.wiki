@@ -63,12 +63,12 @@ background_color = "#313244"
 
 ## Outline
 
-A 1-4px CSS border applied to the bar, widgets, and popover surfaces. Useful for aesthetics or to hide blur artifacts around rounded corners.
+A 0-4px CSS border applied to the bar, widgets, and popover surfaces. Useful for aesthetics or to hide blur artifacts around rounded corners.
 
 ```toml
 [theme]
 outline = true           # Enable outlines globally
-outline_width = 1        # Width in pixels (1-4)
+outline_width = 1        # Width in pixels (0-4)
 outline_color = "accent" # "subtle" | "accent" | "foreground" | hex color
 outline_opacity = 1.0    # 0.0 (transparent) to 1.0 (opaque)
 ```

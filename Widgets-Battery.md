@@ -10,7 +10,22 @@ The widget automatically hides when no battery device is detected.
 |--------|------|---------|-------------|
 | `show_percentage` | bool | `true` | Show "85%" text |
 | `show_icon` | bool | `true` | Show battery icon |
+| `alerts` | bool | `true` | Show low/critical battery desktop notifications while the widget is active |
+| `low_threshold` | integer | `20` | Battery percentage that triggers the low alert |
+| `critical_threshold` | integer | `5` | Battery percentage that triggers the critical alert |
 | `background_color` | string | | Custom background color (hex) |
+
+> [!NOTE]
+> Battery alerts are tied to the battery widget. If the widget is removed from placement or disabled, alerts are disabled too
+
+```toml
+[widgets.battery]
+alerts = true
+low_threshold = 20
+critical_threshold = 5
+```
+
+`low_threshold` must be between 1 and 100. `critical_threshold` must be between 1 and `low_threshold`.
 
 ## Styling
 
@@ -22,7 +37,7 @@ The widget automatically hides when no battery device is detected.
 | `.battery-icon` | Battery icon |
 | `.battery-percentage` | Percentage label |
 | `.battery-charging` | Added when charging |
-| `.battery-low` | Added when battery ≤20% |
+| `.battery-low` | Added when battery is at or below 20% (independent of `low_threshold`) |
 
 ### Popover
 

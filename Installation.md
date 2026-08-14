@@ -1,6 +1,8 @@
-VibePanel runs on Wayland with [Hyprland](https://github.com/hyprwm/Hyprland), [Niri](https://github.com/niri-wm/niri), [Sway](https://github.com/swaywm/sway), [MangoWC](https://github.com/DreamMaoMao/mangowc), [DWL](https://codeberg.org/dwl/dwl.git), [miracle-wm](https://github.com/miracle-wm-org/miracle-wm) and [scroll](https://github.com/dawsers/scroll).
+VibePanel runs on Wayland with [Hyprland](https://github.com/hyprwm/Hyprland), [Niri](https://github.com/niri-wm/niri), [Sway](https://github.com/swaywm/sway), [Mango](https://github.com/mangowm/mango), [miracle-wm](https://github.com/miracle-wm-org/miracle-wm) and [scroll](https://github.com/dawsers/scroll).
 
 It can run on other compositors as well but the Workspace and Window Title widgets will not function.
+
+Mango support requires its JSON IPC socket and `MANGO_INSTANCE_SIGNATURE` in VibePanel's environment.
 
 ## Runtime Dependencies
 
@@ -23,7 +25,14 @@ Optional: `cava` for the audio visualizer in the [media widget](Widgets-Media). 
 ### Arch Linux (AUR)
 
 ```sh
+# Prebuilt release binary (x86_64)
 yay -S vibepanel-bin
+
+# Build the latest release from source
+yay -S vibepanel
+
+# Build the current main branch from source
+yay -S vibepanel-git
 ```
 
 ### Fedora
