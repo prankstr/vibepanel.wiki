@@ -1,21 +1,21 @@
 # Workspaces
 
-Workspace indicators with click-to-switch support.
+Workspace indicators with click-to-switch support. Scrolling over the widget switches to the next or previous workspace.
 
 ## Options
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `label_type` | string | `"none"` | `"icons"`, `"name"`, `"index"`, or `"none"` |
-| `separator` | string | `""` | Separator between indicators |
-| `animate` | bool | | Enable smooth indicator animations. Default: inherits `theme.animations` |
+| `separator` | string | `""` | Separator between indicators. Only shown on horizontal bars with animations off |
+| `animate` | bool | | Animate indicators when switching, adding, or removing workspaces. Default: inherits `theme.animations` |
 | `filter_by_output` | bool | `true` | Show only workspaces on this bar's output |
 | `show_unoccupied` | bool | `false` | Show empty workspaces (no windows) |
 | `background_color` | string | | Custom background color (hex) |
 
 Label types:
 
-- `icons` - Symbols: `●` (active), `○` (occupied), `◆` (urgent)
+- `icons` - Symbols: `◆` (active), `●` (occupied), `○` (empty)
 - `name` - Workspace names.
 - `index` - Numeric position (1, 2, 3…). Falls back to name if unavailable
 - `none` - Minimal dots
@@ -32,9 +32,8 @@ Label types:
 | `.workspace-separator` | Separator element |
 | `.workspace-indicator-minimal` | Minimal mode indicator (`label_type = "none"`) |
 | `.workspace-indicator-long` | Indicator with label longer than 2 characters |
-| `.workspace-indicator-collapsed` | Indicator animating out during removal |
-| `.workspace-grow-in` | Indicator animating in during creation |
-| `.workspace-no-animate` | Applied when `animate = false` |
+
+Indicator sizes come from `min-width` (`min-height` on vertical bars) and VibePanel animates between them, so don't add size transitions in CSS. The spacing between indicators is a margin on every indicator, rules using `.workspace-indicator:not(:last-child)` should target `.workspace-indicator` instead.
 
 Example - pill-shaped indicators:
 

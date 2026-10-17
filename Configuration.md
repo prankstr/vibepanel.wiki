@@ -28,6 +28,9 @@ Changes reload instantly, just save and see your changes immediately.
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `position` | string | `"top"` | Bar position: `"top"`, `"bottom"`, `"left"`, or `"right"` |
+| `auto_hide` | string | `"never"` | `"never"`, `"always"`, or `"smart"` (see below) |
+| `hide_delay_ms` | integer | `150` | Delay before hiding after the pointer leaves (milliseconds) |
+| `reveal_delay_ms` | integer | `150` | How long the pointer must touch the screen edge before revealing (milliseconds) |
 | `size` | integer | `32` | Bar height in pixels (all sizes scale from this) |
 | `spacing` | integer | `8` | Space between widgets (pixels) |
 | `screen_margin` | integer | `0` | Distance from screen edge (pixels) |
@@ -41,6 +44,8 @@ Changes reload instantly, just save and see your changes immediately.
 | `outline` | bool | | Override theme.outline for the bar (`true` = force, `false` = suppress, omit = inherit) |
 
 **Size:** This value is the base for scaling - fonts, icons, and padding all scale proportionally.
+
+**Auto-hide:** `always` keeps the bar hidden until the pointer reaches the screen edge. `smart` keeps the bar visible until a tiled window, or a floating window overlaps the bar.
 
 **Multi-monitor:** By default, VibePanel displays on all monitors and handles hot-plug automatically. Use `outputs` to limit to specific monitors. To find output names: `hyprctl monitors` (Hyprland), `niri msg outputs` (Niri), or `wlr-randr`.
 
@@ -67,7 +72,7 @@ right = [
 ]
 ```
 
-Non-merged widget groups (widgets that don't share a popover) now paint each widget's own background color independently. Merge groups (widgets that open the same popover, like `cpu` + `memory`) still render as a single button and inherit the first widget's color.
+Non-merged widget groups (widgets that don't share a popover) paint each widget's own background color independently. Merge groups (widgets that open the same popover, like `cpu` + `memory`) still render as a single button and inherit the first widget's color.
 
 See [Widgets](Widgets) for all available widgets, per-widget options, and more spacer examples.
 
@@ -128,6 +133,14 @@ See [Theming](Theming) for full theming reference.
 |--------|------|---------|-------------|
 | `allow_overdrive` | bool | `false` | Allow output and microphone volume above 100%, capped at PulseAudio's recommended UI maximum |
 
+## `[polkit]`
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `enabled` | bool | `false` | Use VibePanel as the polkit authentication agent |
+
+See [Polkit](Polkit) for requirements and styling.
+
 ## `[weather]`
 
 Shared weather data settings used by the [Weather](Widgets-Weather) widget and by clock popovers with `show_weather = true`.
@@ -178,6 +191,8 @@ Each surface has a unique namespace that compositors can use for window rules (b
 | OSD overlay | `vibepanel-osd` |
 | Click catcher | `vibepanel-click-catcher` |
 | Widget popovers | `vibepanel-<widget>-popover` |
+| Polkit dialog | `vibepanel-polkit` |
+| Auto-hide edge trigger | `vibepanel-reveal-trigger` |
 
 ## CLI Commands
 

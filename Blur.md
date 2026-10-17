@@ -1,4 +1,4 @@
-How well blur works depends a lot on the compositor right now. The best support comes from compositors that implement `ext-background-effect-v1`. Other compositors such as Hyprland and Mango also support blur via layer rules but it can be hit or miss, in Hyprland it works well but in Mango I haven't been able to get it to work nicely yet.
+How well blur works depends a lot on the compositor right now. The best support comes from compositors that implement `ext-background-effect-v1`. Other compositors such as Mango also support blur via layer rules but it can be hit or miss.
 
 Below is what I found works well.
 
@@ -11,10 +11,12 @@ For compositors that support it you can set `theme.blur = true` to let VibePanel
 blur = true
 ```
 
-Blurred surfaces: bar, popovers, quick settings, OSD, notification toasts, tray menus, and media pop-out.
+Blurred surfaces: bar, popovers, quick settings, OSD, notification toasts, tray menus, media pop-out, Wi-Fi share dialog and polkit dialog.
+
+On GTK 4.23.3 and newer, GTK handles `ext-background-effect-v1` itself and VibePanel uses GTK's blur. Older GTK versions use VibePanel's own implementation. `theme.blur = true` is needed either way.
 
 > [!NOTE]
-> Only Niri currently implements the `ext-background-effect-v1` protocol. `theme.blur = true` has no effect on compositors that don't support it.
+> Only Niri and Hyprland currently implements the `ext-background-effect-v1` protocol. `theme.blur = true` has no effect on compositors that don't support it.
 
 ## Compositor Notes
 
@@ -33,7 +35,7 @@ By default, it will show the wallpaper behind the blur even if you open the popo
 
 ```kdl
 layer-rule {
-    match namespace="^vibepanel(-(osd|toast|tooltip|.*-popover))?$"
+    match namespace="^vibepanel(-(osd|toast|tooltip|polkit|.*-popover))?$"
     background-effect {
         xray false
     }
@@ -42,23 +44,16 @@ layer-rule {
 
 ### Hyprland
 
-Hyprland doesn't support `ext-background-effect-v1` at the time of writing but it is being [worked on](https://github.com/hyprwm/Hyprland/issues/12761). Blurring in Hyprland works just fine via layer rules in my experience though:
+Hyprland supports `ext-background-effect-v1` so just enable blur in VibePanel's config:
 
-```ini
-layerrule {
-    name = vibepanel_blur
-    match:namespace = ^vibepanel.*$
-    blur = on
-    blur_popups = on
-    ignore_alpha = 0.2
-}
+```toml
+[theme]
+blur = true
 ```
 
 ### Mango
 
-Mango provides blur via scenefx, which does not yet support `ext-background-effect-v1` but it's on their [roadmap to v1](https://github.com/wlrfx/scenefx/milestone/2).
-
-Just like with Hyprland it can still be enabled, I haven't been able to get it to play nicely but it can work with some compromises. If you want to try it here are my findings:
+Mango provides blur via scenefx, which does not yet support `ext-background-effect-v1` but it's on their [roadmap to v1](https://github.com/wlrfx/scenefx/milestone/2) but you can still blur with layer rules although miles may vary.
 
 Shadows have to be disabled in VibePanel because there is no ignore alpha setting. Animations also have to be disabled or you will have weird behaviour when opening or closing a popover:
 

@@ -6,6 +6,9 @@ Mango support requires its JSON IPC socket and `MANGO_INSTANCE_SIGNATURE` in Vib
 
 ## Runtime Dependencies
 
+> [!NOTE]
+> VibePanel requires GTK 4.22 or newer since 0.17. Distros with older GTK, for example Fedora 43, Debian 13, or Ubuntu 24.04, should stay on 0.16.x.
+
 | Distro | Command |
 |--------|---------|
 | Arch | `sudo pacman -S gtk4 gtk4-layer-shell libpulse upower networkmanager bluez` |
@@ -19,6 +22,8 @@ Optional: `iwd` as an alternative to NetworkManager for Wi-Fi management (auto-d
 Optional: `modemmanager` for cellular/mobile network support in the network card.
 
 Optional: `cava` for the audio visualizer in the [media widget](Widgets-Media). Without it the visualizer is silently disabled.
+
+Optional: the polkit agent library for the [polkit agent](Polkit).
 
 ## Install
 
@@ -77,8 +82,8 @@ install -Dm755 vibepanel-x86_64-unknown-linux-gnu ~/.local/bin/vibepanel
 | Distro | Command |
 |--------|---------|
 | Arch | `sudo pacman -S base-devel rust gtk4 gtk4-layer-shell libpulse` |
-| Fedora | `sudo dnf install gcc rust cargo gtk4-devel gtk4-layer-shell-devel pulseaudio-libs-devel` |
-| Ubuntu/Debian | `sudo apt install build-essential rustc cargo libgtk-4-dev libgtk4-layer-shell-dev libpulse-dev pkg-config` |
+| Fedora | `sudo dnf install gcc rust cargo gtk4-devel gtk4-layer-shell-devel pulseaudio-libs-devel systemd-devel` |
+| Ubuntu/Debian | `sudo apt install build-essential rustc cargo libgtk-4-dev libgtk4-layer-shell-dev libpulse-dev libudev-dev pkg-config` |
 
 **Build:**
 
@@ -89,7 +94,7 @@ cargo build --release
 install -Dm755 target/release/vibepanel ~/.local/bin/vibepanel
 ```
 
-Requires Rust 1.85+ and GTK4 4.12+.
+Requires Rust 1.88+ and GTK 4.22+.
 
 ## Auto-start
 

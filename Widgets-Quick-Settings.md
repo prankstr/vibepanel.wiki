@@ -31,6 +31,8 @@ Toggle cards in the quick settings panel:
 
 **Network card**: Shows Wi-Fi networks, wired ethernet connections, and cellular/mobile networks (via ModemManager, auto-detected). Supports both NetworkManager and iwd backends (auto-detected at startup, NetworkManager preferred). Supports connecting to new networks with password entry.
 
+**Wi-Fi sharing**: The active Wi-Fi network's menu has a Share option that shows a QR code for joining the network, with a toggle to show the password. Works for open, WPA-PSK, and WPA3-SAE networks. With iwd only open networks can be shared since saved passwords can't be read.
+
 **Volume scroll**: Adjust volume by scrolling the mouse wheel while hovering the audio icon in the quick settings widget.
 
 **Overdrive**: Set `[audio].allow_overdrive = true` to allow volume controls above 100%.
@@ -78,11 +80,22 @@ logout_command = "niri msg action quit"
 | `.qs-updates` | Updates toggle card |
 | `.qs-idle-inhibitor` | Idle inhibitor toggle card |
 | `.qs-network-section` | Network type section (Ethernet, Mobile) |
-| `.qs-network-section-row` | Network section header row |
+| `.qs-network-section-row` | Section header row (Wi-Fi, Ethernet, Mobile) |
 | `.qs-network-section-label` | Network section header label |
 | `.qs-network-row` | Network connection row |
 | `.qs-network-connection-row` | Active network connection row |
 | `.qs-mobile-disabled-icon` | Mobile disabled icon state |
+| `.qs-scan-button` | Scan/refresh button (Wi-Fi, Bluetooth, Updates) |
+| `.qs-scan-icon` | Scan/refresh icon |
+| `.scanning` | Added to the scan button while scanning |
+
+**Wi-Fi share dialog:**
+
+| Class | Description |
+|-------|-------------|
+| `.qs-wifi-qr-window` | Dialog window |
+| `.qs-wifi-qr-card` | Dialog card (also `.popover`) |
+| `.qs-wifi-qr-ssid` | Network name |
 
 **Popover slider rows:**
 

@@ -27,8 +27,8 @@ VibePanel includes its own notification daemon.
 | Class | Description |
 |-------|-------------|
 | `.notifications` | Widget button |
-| `.notifications-icon` | Bell icon |
-| `.has-critical` | Added when critical notification present |
+| `.notification-icon` | Bell icon |
+| `.has-critical` | Added to the bell icon when a critical notification is present |
 
 ### Popover
 
@@ -36,7 +36,8 @@ VibePanel includes its own notification daemon.
 |-------|-------------|
 | `.notification-popover` | Popover container |
 | `.notification-header` | Header row |
-| `.notification-clear-btn` | Clear all button |
+| `.vp-popover-icon-btn` | Header buttons (mute, clear all) |
+| `.notification-header-icon` | Header button icons |
 | `.notification-row` | Individual notification row |
 | `.notification-row-icon` | Notification app icon |
 | `.notification-app-name` | App name label |

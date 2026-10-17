@@ -2,7 +2,7 @@ GPU usage/temp monitor with AMD and NVIDIA support.
 
 By default, the widget auto-detects one preferred GPU. Use `devices` to monitor all GPUs, one index or a list of indexes.
 
-Shares the system popover with [CPU](Widgets-CPU), [Memory](Widgets-Memory), and [Network Speed](Widgets-Network-Speed). When placed next to these widgets in a group they automatically merge into a single button.
+Shares the system popover with [CPU](Widgets-CPU), [Memory](Widgets-Memory), [Disk](Widgets-Disk), and [Network Speed](Widgets-Network-Speed). When placed next to these widgets in a group they automatically merge into a single button.
 
 ## Options
 

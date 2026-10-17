@@ -1,6 +1,6 @@
 Live network download and upload speed.
 
-Shares the system popover with [CPU](Widgets-CPU), [Memory](Widgets-Memory), and [GPU](Widgets-GPU). When placed next to these widgets in a group, they automatically merge into a single button.
+Shares the system popover with [CPU](Widgets-CPU), [Memory](Widgets-Memory), [Disk](Widgets-Disk), and [GPU](Widgets-GPU). When placed next to these widgets in a group, they automatically merge into a single button.
 
 ## Options
 

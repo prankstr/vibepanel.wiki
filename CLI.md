@@ -4,8 +4,9 @@ Command-line interface for controlling VibePanel and system services.
 
 | Flag | Description |
 |------|-------------|
-| `--config <path>` | Use a specific config file |
-| `-v`, `--verbose` | Increase log verbosity (repeat for more) |
+| `-c`, `--config <path>` | Use a specific config file |
+| `-v`, `--verbose` | Increase log verbosity (`-v` info, `-vv` debug, `-vvv` trace) |
+| `-V`, `--version` | Print version |
 | `--print-example-config` | Print example config with common options |
 | `--check-config` | Validate config and exit |
 
@@ -59,9 +60,9 @@ Command-line interface for controlling VibePanel and system services.
 
 | Command | Description |
 |---------|-------------|
-| `vibepanel bar show` | Show the bar |
-| `vibepanel bar hide` | Hide the bar (releases exclusive zone) |
-| `vibepanel bar toggle` | Toggle bar show/hide |
+| `vibepanel bar show` | Show the bar. Pins it open when `auto_hide` is `"always"` or `"smart"` |
+| `vibepanel bar hide` | Hide the bar. With `auto_hide = "never"` this releases the exclusive zone; auto-hide bars return when hovered or when windows change |
+| `vibepanel bar toggle` | Show all bars if any is hidden, otherwise hide them |
 
 ## Popover Control
 

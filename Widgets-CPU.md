@@ -1,6 +1,6 @@
 CPU usage monitor.
 
-Shares the system popover with [Memory](Widgets-Memory), [GPU](Widgets-GPU), and [Network Speed](Widgets-Network-Speed). For CPU, it shows total usage along with an expandable menu with per-core usage. When placed next to these widgets in a group, they automatically merge into a single button.
+Shares the system popover with [Memory](Widgets-Memory), [Disk](Widgets-Disk), [GPU](Widgets-GPU), and [Network Speed](Widgets-Network-Speed). For CPU, it shows total usage along with an expandable menu with per-core usage. When placed next to these widgets in a group, they automatically merge into a single button.
 
 ## Options
 
