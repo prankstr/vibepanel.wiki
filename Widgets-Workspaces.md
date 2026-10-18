@@ -2,6 +2,8 @@
 
 Workspace indicators with click-to-switch support. Scrolling over the widget switches to the next or previous workspace.
 
+Needs compositor IPC, see [Compositors](Compositors).
+
 ## Options
 
 | Option | Type | Default | Description |

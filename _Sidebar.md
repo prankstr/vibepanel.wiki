@@ -3,6 +3,7 @@
 ---
 
 - [Installation](Installation)
+- [Compositors](Compositors)
 - [Configuration](Configuration)
 - [CLI](CLI)
 - [Polkit](Polkit)

@@ -1,6 +1,6 @@
 VibePanel runs on Wayland with [Hyprland](https://github.com/hyprwm/Hyprland), [Niri](https://github.com/niri-wm/niri), [Sway](https://github.com/swaywm/sway), [Mango](https://github.com/mangowm/mango), [miracle-wm](https://github.com/miracle-wm-org/miracle-wm) and [scroll](https://github.com/dawsers/scroll).
 
-It can run on other compositors as well but the Workspace and Window Title widgets will not function.
+It can run on other compositors as well but the Workspace and Window Title widgets will not function. See [Compositors](Compositors) for per-widget support.
 
 Mango support requires its JSON IPC socket and `MANGO_INSTANCE_SIGNATURE` in VibePanel's environment.
 

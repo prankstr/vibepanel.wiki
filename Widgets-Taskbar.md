@@ -3,7 +3,7 @@
 Shows open windows as clickable buttons with app icons. Click a button to focus the corresponding window.
 
 > [!NOTE]
-> Supports Niri and MangoWC right now.
+> Supports Niri and MangoWC right now. See [Compositors](Compositors).
 
 ## Options
 

@@ -2,6 +2,8 @@
 
 Active window title with application icon.
 
+Needs compositor IPC, see [Compositors](Compositors).
+
 ## Options
 
 | Option | Type | Default | Description |
