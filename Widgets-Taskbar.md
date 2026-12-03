@@ -3,7 +3,7 @@
 Shows open windows as clickable buttons with app icons. Click a button to focus the corresponding window.
 
 > [!NOTE]
-> Supports Niri and MangoWC right now. See [Compositors](Compositors).
+> Full support on Hyprland, Niri, Sway and MangoWC. Other compositors work through `wlr-foreign-toplevel-management`, without workspace separators. See [Compositors](Compositors).
 
 ## Options
 

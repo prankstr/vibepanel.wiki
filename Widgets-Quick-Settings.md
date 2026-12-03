@@ -31,6 +31,9 @@ Toggle cards in the quick settings panel:
 
 **Network card**: Shows Wi-Fi networks, wired ethernet connections, and cellular/mobile networks (via ModemManager, auto-detected). Supports both NetworkManager and iwd backends (auto-detected at startup, NetworkManager preferred). Supports connecting to new networks with password entry.
 
+> [!NOTE]
+> Only NetworkManager and iwd are supported. If you use neither, e.g. systemd-networkd, set `network = false`.
+
 **Wi-Fi sharing**: The active Wi-Fi network's menu has a Share option that shows a QR code for joining the network, with a toggle to show the password. Works for open, WPA-PSK, and WPA3-SAE networks. With iwd only open networks can be shared since saved passwords can't be read.
 
 **Volume scroll**: Adjust volume by scrolling the mouse wheel while hovering the audio icon in the quick settings widget.
@@ -40,8 +43,6 @@ Toggle cards in the quick settings panel:
 **Application audio**: The expanded audio card lists active playback streams with individual volume sliders and mute buttons. This uses the PulseAudio protocol and also works with PipeWire through `pipewire-pulse`.
 
 **Expanded card state**: Set `remember_expanded_state = true` to keep expanded cards open when Quick Settings is closed and reopened. Authentication dialogs, focus, and scroll position still reset.
-
-**Bluetooth**: Supports device pairing with PIN/passkey authentication dialogs when required.
 
 **VPN**: Supports password-protected VPN connections. VibePanel includes a built-in NetworkManager SecretAgent that handles VPN authentication with an inline password prompt directly in the panel. The VPN card requires NetworkManager and is automatically hidden when using iwd.
 
@@ -85,6 +86,7 @@ logout_command = "niri msg action quit"
 | `.qs-network-row` | Network connection row |
 | `.qs-network-connection-row` | Active network connection row |
 | `.qs-mobile-disabled-icon` | Mobile disabled icon state |
+| `.qs-wifi-dim` | Dimmed full-signal icon behind a weak Wi-Fi signal (Material icons) |
 | `.qs-scan-button` | Scan/refresh button (Wi-Fi, Bluetooth, Updates) |
 | `.qs-scan-icon` | Scan/refresh icon |
 | `.scanning` | Added to the scan button while scanning |

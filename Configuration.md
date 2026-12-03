@@ -172,10 +172,10 @@ On-screen display for volume, brightness, and other system changes.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `compositor` | string | `"auto"` | `"auto"`, `"hyprland"`, `"niri"`, `"sway"`, `"miracle"`, `"scroll"`, or `"mango"` |
+| `compositor` | string | `"auto"` | `"auto"`, `"hyprland"`, `"niri"`, `"sway"`, `"miracle"`, `"scroll"`, `"mango"`, or `"generic"` |
 | `pango_font_rendering` | bool | `false` | Use Pango instead of CSS for font rendering |
 
-**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, `SWAYSOCK`, `MIRACLESOCK`, and `MANGO_INSTANCE_SIGNATURE`, before falling back to Mango. The `"sway"` backend also covers Miracle WM and Scroll.
+**Compositor backend:** When set to `auto` (default), VibePanel detects your compositor by checking for `HYPRLAND_INSTANCE_SIGNATURE`, then `NIRI_SOCKET`, `SWAYSOCK`, `MIRACLESOCK`, and `MANGO_INSTANCE_SIGNATURE`. If none are found it uses the generic backend when the compositor supports `ext-workspace-v1` or `wlr-foreign-toplevel-management`, before falling back to Mango. The `"sway"` backend also covers Miracle WM and Scroll. See [Compositors](Compositors).
 
 **Pango font rendering:** Enable `pango_font_rendering = true` if you see clipped glyphs or font sizing issues in layer-shell surfaces.
 
